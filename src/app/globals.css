@@ -3,24 +3,136 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --sage-olive: #dde4c3;
+  --acid-lime: #cee49f;
+  --warm-stone: #ece6dc;
+  --bone-yellow: #f6f4d4;
+  --mineral-gray: #8d8a84;
+  --charcoal: #0f0f0f;
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overscroll-behavior-y: none;
+  overflow-x: clip;
 }
 
 body {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acid-lime);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Swiss architectural vertical hairline grid */
+.col-lines {
+  background-image: linear-gradient(
+    to right,
+    rgba(23, 23, 23, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+.col-lines-dark {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 250, 243, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+/* CRT subtle scanline effect for Tactile Desk mode */
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.12) 3px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+}
+
+/* Subtle ticker marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Tactile dot grid */
+.dot-matrix {
+  background-image: radial-gradient(rgba(15, 15, 15, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dot-matrix-dark {
+  background-image: radial-gradient(rgba(206, 228, 159, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(141, 138, 132, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(141, 138, 132, 0.6);
+}
+
+/* Custom studio glass & negative cursor active on desktop fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  html.has-studio-cursor,
+  html.has-studio-cursor * {
+    cursor: none !important;
+  }
+  html.has-studio-cursor input,
+  html.has-studio-cursor textarea,
+  html.has-studio-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
 }

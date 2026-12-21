@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <rect x="72" y="88" width="160" height="32" rx="16" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.5"/>
+  <text x="92" y="109" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700" letter-spacing="1.4">UI/UX CASE STUDY</text>
+
+  <text x="72" y="195" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5">FLOW B2B LOGISTICS</text>
+  <text x="72" y="242" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">59 Modules • 8 Enterprise Clients</text>
+
+  <rect x="72" y="292" width="355" height="44" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+  <circle cx="96" cy="314" r="6" fill="#38BDF8"/>
+  <text x="114" y="320" fill="#F1F5F9" font-family="ui-monospace, monospace" font-size="14" font-weight="700">75% Fewer Booking Errors</text>
+
+  <rect x="72" y="352" width="375" height="44" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+  <circle cx="96" cy="374" r="6" fill="#10B981"/>
+  <text x="114" y="380" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="14" font-weight="600">Lighthouse Accessibility 79 → 97</text>
+
+  <g transform="translate(490, 120)">
+    <rect x="0" y="0" width="640" height="530" rx="22" fill="#090D16" fill-opacity="0.92" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+    <rect x="0" y="0" width="640" height="48" rx="22" fill="rgba(255,255,255,0.04)"/>
+    <circle cx="28" cy="24" r="5" fill="#EF4444" fill-opacity="0.75"/>
+    <circle cx="48" cy="24" r="5" fill="#F59E0B" fill-opacity="0.75"/>
+    <circle cx="68" cy="24" r="5" fill="#10B981" fill-opacity="0.75"/>
+    <rect x="210" y="14" width="220" height="20" rx="10" fill="rgba(255,255,255,0.06)"/>
+
+    <rect x="20" y="70" width="140" height="430" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.07)"/>
+    <rect x="36" y="92" width="108" height="28" rx="8" fill="#38BDF8" fill-opacity="0.22"/>
+    <rect x="36" y="136" width="88" height="12" rx="6" fill="rgba(255,255,255,0.12)"/>
+    <rect x="36" y="164" width="98" height="12" rx="6" fill="rgba(255,255,255,0.08)"/>
+    <rect x="36" y="192" width="76" height="12" rx="6" fill="rgba(255,255,255,0.08)"/>
+    <rect x="36" y="220" width="92" height="12" rx="6" fill="rgba(255,255,255,0.08)"/>
+
+    <rect x="180" y="70" width="136" height="96" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)"/>
+    <rect x="198" y="88" width="52" height="10" rx="5" fill="#38BDF8" fill-opacity="0.7"/>
+    <rect x="198" y="114" width="88" height="26" rx="6" fill="rgba(255,255,255,0.88)"/>
+
+    <rect x="332" y="70" width="136" height="96" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)"/>
+    <rect x="350" y="88" width="60" height="10" rx="5" fill="#10B981" fill-opacity="0.7"/>
+    <rect x="350" y="114" width="82" height="26" rx="6" fill="rgba(255,255,255,0.72)"/>
+
+    <rect x="484" y="70" width="136" height="96" rx="14" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <rect x="502" y="88" width="64" height="10" rx="5" fill="#38BDF8"/>
+    <rect x="502" y="114" width="76" height="26" rx="6" fill="#FFFFFF"/>
+
+    <rect x="180" y="184" width="440" height="186" rx="16" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.09)"/>
+    <path d="M 205 326 C 260 290, 290 245, 345 268 C 400 292, 445 215, 515 225 C 555 230, 575 205, 595 198" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 205 340 C 265 320, 315 300, 375 310 C 435 320, 495 270, 595 255" stroke="#10B981" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+
+    <rect x="180" y="388" width="212" height="112" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)"/>
+    <rect x="200" y="410" width="120" height="12" rx="6" fill="rgba(255,255,255,0.65)"/>
+    <rect x="200" y="434" width="168" height="10" rx="5" fill="rgba(255,255,255,0.18)"/>
+    <rect x="200" y="454" width="144" height="10" rx="5" fill="rgba(255,255,255,0.12)"/>
+
+    <rect x="408" y="388" width="212" height="112" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)"/>
+    <rect x="428" y="410" width="92" height="12" rx="6" fill="#38BDF8" fill-opacity="0.85"/>
+    <rect x="428" y="434" width="160" height="10" rx="5" fill="rgba(255,255,255,0.18)"/>
+    <rect x="428" y="454" width="132" height="10" rx="5" fill="rgba(255,255,255,0.12)"/>
+  </g>
+
+  <text x="72" y="675" fill="rgba(255,255,255,0.42)" font-family="ui-monospace, monospace" font-size="14" letter-spacing="1.2">SRI SAKTHI KUMAR M • UI/UX DESIGNER &amp; UI DEVELOPER</text>
+</svg>
