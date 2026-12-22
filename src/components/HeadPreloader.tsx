@@ -30,24 +30,27 @@ export function HeadPreloader({
   // Synchronize scan progress with actual 3D head load so Sakthi's head ALWAYS develops cleanly before reveal
   useEffect(() => {
     const start = performance.now();
+    const isMob = typeof window !== "undefined" && window.innerWidth < 768;
+    const minSweepSec = isMob ? 0.68 : 1.05;
+    const fallbackSec = isMob ? 2.2 : 3.8;
     let doneTriggered = false;
 
     const id = window.setInterval(() => {
       const elapsed = (performance.now() - start) / 1000;
       const headReady = headLoadedRef.current;
 
-      // Wait near 76% until the 3D head mesh is mounted; sweep cleanly up to 100% once head is visible
+      // Sweep swiftly once 3D head mesh mounts (cuts mobile waiting time ~2x while keeping full digital scan reveal)
       let targetCap: number;
-      if (!headReady && elapsed < 4.5) {
-        targetCap = Math.min(76, Math.round((elapsed / 1.0) * 76));
-      } else if ((headReady && elapsed > 1.35 && (avatarReady || elapsed > 1.65)) || elapsed > 4.5) {
+      if (!headReady && elapsed < fallbackSec) {
+        targetCap = Math.min(78, Math.round((elapsed / (isMob ? 0.65 : 0.9)) * 78));
+      } else if ((headReady && elapsed > minSweepSec && (avatarReady || elapsed > minSweepSec + 0.25)) || elapsed >= fallbackSec) {
         targetCap = 100;
       } else {
-        targetCap = Math.min(96, Math.round((elapsed / 1.35) * 96));
+        targetCap = Math.min(96, Math.round((elapsed / minSweepSec) * 96));
       }
 
       setPct((prev) => {
-        const step = targetCap === 100 ? 4 : headReady ? 4 : 3;
+        const step = targetCap === 100 ? (isMob ? 8 : 5) : headReady ? (isMob ? 7 : 5) : (isMob ? 5 : 3);
         const next = prev >= targetCap ? prev : Math.min(targetCap, prev + step);
         pctRef.current = next;
         return next;
@@ -57,8 +60,8 @@ export function HeadPreloader({
         doneTriggered = true;
         window.setTimeout(() => {
           setExiting(true);
-          window.setTimeout(onDone, 260);
-        }, 90);
+          window.setTimeout(onDone, isMob ? 190 : 240);
+        }, isMob ? 45 : 80);
       }
     }, 20);
 
@@ -78,7 +81,7 @@ export function HeadPreloader({
       camera.position.set(0, 0.035, 0.86);
 
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.4));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.15 : 1.4));
       renderer.setSize(host.clientWidth, host.clientHeight);
       renderer.localClippingEnabled = true;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;

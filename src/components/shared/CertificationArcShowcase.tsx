@@ -11,8 +11,10 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { CERTIFICATIONS, CertificationItem } from "@/data/portfolio";
 import { playMicroClick } from "@/lib/audio";
+import { acquireScrollLock } from "@/lib/scroll";
 
 export function CertificationArcShowcase({
   items = CERTIFICATIONS,
@@ -33,9 +35,43 @@ export function CertificationArcShowcase({
   const [viewportW, setViewportW] = useState(1280);
   const [lightboxCert, setLightboxCert] = useState<CertificationItem | null>(null);
   const wheelAccumRef = useRef(0);
+  const modalBodyRef = useRef<HTMLDivElement | null>(null);
   const dragStartRef = useRef<{ x: number; y: number; idx: number; locked: "h" | "v" | null } | null>(null);
 
   const count = Math.max(items.length, 1);
+
+  useEffect(() => {
+    if (!lightboxCert) return;
+    const releaseLock = acquireScrollLock();
+
+    const blockBackdropWheel = (e: WheelEvent) => {
+      const scroller = modalBodyRef.current;
+      if (scroller && scroller.contains(e.target as Node) && scroller.scrollHeight > scroller.clientHeight + 2) {
+        return;
+      }
+      e.preventDefault();
+    };
+    const blockBackdropTouch = (e: TouchEvent) => {
+      const scroller = modalBodyRef.current;
+      if (scroller && scroller.contains(e.target as Node) && scroller.scrollHeight > scroller.clientHeight + 2) {
+        return;
+      }
+      e.preventDefault();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxCert(null);
+    };
+
+    window.addEventListener("wheel", blockBackdropWheel, { passive: false, capture: true });
+    window.addEventListener("touchmove", blockBackdropTouch, { passive: false, capture: true });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", blockBackdropWheel, true);
+      window.removeEventListener("touchmove", blockBackdropTouch, true);
+      window.removeEventListener("keydown", onKey);
+      releaseLock();
+    };
+  }, [lightboxCert]);
 
   useEffect(() => {
     const sync = () => setViewportW(window.innerWidth);
@@ -345,60 +381,68 @@ export function CertificationArcShowcase({
         )}
       </div>
 
-      {/* Full-Size Certificate Image Preview Modal */}
-      {lightboxCert && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-          onClick={() => setLightboxCert(null)}
-        >
+      {/* Full-Size Certificate Image Preview Modal (portaled to body with full desktop & mobile scroll lock) */}
+      {lightboxCert &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl overflow-hidden rounded-3xl border border-black/15 bg-[#FAF8F4] text-[#171717] shadow-2xl"
+            data-lenis-prevent
+            onWheel={(e) => e.stopPropagation()}
+            onTouchMove={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[150] flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-5"
+            onClick={() => setLightboxCert(null)}
           >
-            <div className="flex items-center justify-between border-b border-black/10 px-5 py-4">
-              <div>
-                <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#8D8A84]">
-                  CERT {lightboxCert.code} · {lightboxCert.provider} · {lightboxCert.period}
-                  {lightboxCert.credentialId ? ` · ID: ${lightboxCert.credentialId}` : ""}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-black/15 bg-[#FAF8F4] text-[#171717] shadow-2xl"
+            >
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-black/10 px-4 py-3.5 sm:px-5 sm:py-4">
+                <div className="min-w-0">
+                  <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#8D8A84] sm:text-[10px] sm:tracking-widest">
+                    CERT {lightboxCert.code} · {lightboxCert.provider} · {lightboxCert.period}
+                    {lightboxCert.credentialId ? ` · ID: ${lightboxCert.credentialId}` : ""}
+                  </div>
+                  <h3 className="mt-0.5 text-sm font-bold leading-snug sm:text-lg">
+                    {lightboxCert.title}
+                  </h3>
                 </div>
-                <h3 className="mt-0.5 text-base font-bold sm:text-lg">
-                  {lightboxCert.title}
-                </h3>
+                <button
+                  type="button"
+                  onClick={() => setLightboxCert(null)}
+                  aria-label="Close certificate preview"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-[#171717] hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxCert(null)}
-                aria-label="Close certificate preview"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-[#171717] hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="bg-[#141517] p-4 sm:p-6">
-              <img
-                src={lightboxCert.image}
-                alt={lightboxCert.title}
-                className="mx-auto max-h-[55vh] w-full rounded-xl object-contain shadow-lg"
-              />
-            </div>
-            <div className="space-y-3 p-5">
-              <p className="text-xs leading-relaxed text-[#171717]/80 sm:text-sm">
-                {lightboxCert.takeaway}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {lightboxCert.skills.map((s) => (
-                  <span
-                    key={s}
-                    className="rounded-full bg-[#DDE4C3] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#171717]"
-                  >
-                    {s}
-                  </span>
-                ))}
+              <div ref={modalBodyRef} className="overflow-y-auto overscroll-contain">
+                <div className="bg-[#141517] p-3.5 sm:p-6">
+                  <img
+                    src={lightboxCert.image}
+                    alt={lightboxCert.title}
+                    className="mx-auto max-h-[38dvh] w-full rounded-xl object-contain shadow-lg sm:max-h-[48vh]"
+                  />
+                </div>
+                <div className="space-y-3 p-4 sm:p-5">
+                  <p className="text-xs leading-relaxed text-[#171717]/80 sm:text-sm">
+                    {lightboxCert.takeaway}
+                  </p>
+                  <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap">
+                    {lightboxCert.skills.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded-full bg-[#DDE4C3] px-2.5 py-1 text-center font-mono text-[10px] font-bold text-[#171717] last:odd:col-span-2 sm:py-0.5 sm:last:odd:col-span-1"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

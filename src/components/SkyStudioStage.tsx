@@ -755,7 +755,7 @@ export function SkyStudioStage({
         powerPreference: "high-performance",
       });
       renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, isTouchOrSmall ? 1.55 : 1.25)
+        Math.min(window.devicePixelRatio, isTouchOrSmall ? 1.35 : 1.25)
       );
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.autoClear = false;
@@ -791,7 +791,7 @@ export function SkyStudioStage({
         loadPlate("winter");
         loadPlate("sea");
         loadPlate("land");
-      }, 900);
+      }, isTouchOrSmall ? 2800 : 1400);
 
       const bgScene = new THREE.Scene();
       const bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -1016,6 +1016,9 @@ export function SkyStudioStage({
             ? "winter"
             : "vista";
         const activePlate = loadedPlates[plateKey] ?? loadedPlates.vista;
+        if (!loadedPlates[plateKey] && plateKey !== "vista") {
+          loadPlate(plateKey);
+        }
         if (activePlate) {
           skyUniforms.uWorldTex.value = activePlate;
           skyUniforms.uTexReady.value = 1;

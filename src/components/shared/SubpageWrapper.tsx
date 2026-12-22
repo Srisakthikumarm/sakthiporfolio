@@ -114,6 +114,19 @@ export function SubpageWrapper({
   }, [selectedProject, resumeOpen, paletteOpen, assistantOpen]);
 
   useEffect(() => {
+    const onLock = (e: Event) => {
+      const ce = e as CustomEvent<{ locked?: boolean }>;
+      if (ce.detail?.locked) {
+        lenisRef.current?.stop();
+      } else {
+        lenisRef.current?.start();
+      }
+    };
+    window.addEventListener("sakthi-scroll-lock", onLock);
+    return () => window.removeEventListener("sakthi-scroll-lock", onLock);
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();

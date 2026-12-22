@@ -259,10 +259,11 @@ export default function ServicesPage() {
 
                 <div
                   style={{ borderRadius: activeRadius.px }}
-                  className="flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-white/5 px-3 py-2 sm:px-3.5 sm:py-2.5"
+                  className="flex items-center justify-between gap-2 border border-white/15 bg-white/5 px-3 py-2 sm:px-3.5 sm:py-2.5"
                 >
-                  <div className="text-[11px] font-medium text-white/85">
-                    Primary CTA Token Preview
+                  <div className="min-w-0 truncate text-[10.5px] font-medium text-white/85 sm:text-[11px]">
+                    <span className="sm:hidden">CTA Token Preview</span>
+                    <span className="hidden sm:inline">Primary CTA Token Preview</span>
                   </div>
                   <button
                     type="button"
@@ -275,7 +276,7 @@ export default function ServicesPage() {
                       color: activeAccent.ink,
                       borderRadius: activeRadius.px,
                     }}
-                    className="whitespace-nowrap px-3.5 py-1.5 font-mono text-[10px] font-bold shadow transition hover:brightness-95"
+                    className="shrink-0 whitespace-nowrap px-3 py-1.5 font-mono text-[10px] font-bold shadow transition hover:brightness-95 sm:px-3.5"
                   >
                     Ship Build ↗
                   </button>
@@ -299,18 +300,18 @@ export default function ServicesPage() {
                 <div
                   key={row.line}
                   onMouseEnter={() => setHoveredRow(i)}
-                  className={`flex flex-wrap items-center justify-between gap-4 px-4 py-5 transition ${
+                  className={`flex flex-col items-start justify-between gap-2.5 px-3.5 py-4 transition sm:flex-row sm:items-center sm:gap-4 sm:px-4 sm:py-5 ${
                     hoveredRow === i ? "rounded-2xl bg-[#171717] text-[#FFFAF3]" : "text-[#171717]"
                   }`}
                 >
-                  <div className="flex items-center gap-4">
-                    <span className={`font-mono text-xs font-bold ${hoveredRow === i ? "text-[#CEE49F]" : "text-[#8D8A84]"}`}>
+                  <div className="flex items-start gap-3 sm:items-center sm:gap-4">
+                    <span className={`mt-1 font-mono text-xs font-bold sm:mt-0 ${hoveredRow === i ? "text-[#CEE49F]" : "text-[#8D8A84]"}`}>
                       0{i + 1}
                     </span>
-                    <span className="text-base font-semibold sm:text-xl">{row.line}</span>
+                    <span className="text-sm font-semibold leading-snug sm:text-xl">{row.line}</span>
                   </div>
                   <span
-                    className={`rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase ${
                       hoveredRow === i ? "bg-[#CEE49F] text-[#0F0F0F]" : "bg-[#FAF8F4] text-[#8D8A84]"
                     }`}
                   >
@@ -355,12 +356,12 @@ export default function ServicesPage() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-black/10 bg-[#FAF8F4] p-7">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-black/10 bg-[#FAF8F4] p-5 sm:p-7">
             <div className="space-y-1">
               <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#8D8A84]">
                 4-STAGE PRODUCTION WORKFLOW
               </div>
-              <div className="text-lg font-bold">
+              <div className="text-base font-bold leading-snug sm:text-lg">
                 {PROCESS_STEPS.map((s) => `${s.step} ${s.title}`).join(" → ")}
               </div>
             </div>
@@ -371,7 +372,7 @@ export default function ServicesPage() {
                     playMicroClick();
                     onOpenAssistant();
                   }}
-                  className="w-full whitespace-nowrap rounded-full bg-[#171717] px-3.5 py-2.5 text-center font-mono text-[11px] font-bold text-[#CEE49F] sm:w-auto sm:px-5 sm:text-xs"
+                  className="w-full whitespace-nowrap rounded-full bg-[#171717] px-2.5 py-2.5 text-center font-mono text-[10px] font-bold tracking-tight text-[#CEE49F] sm:w-auto sm:px-5 sm:text-xs sm:tracking-normal"
                 >
                   Schedule Interview
                 </button>
@@ -381,7 +382,7 @@ export default function ServicesPage() {
                   playMicroClick();
                   onOpenResume();
                 }}
-                className="w-full whitespace-nowrap rounded-full border border-black/20 bg-white px-3.5 py-2.5 text-center font-mono text-[11px] font-bold sm:w-auto sm:px-5 sm:text-xs"
+                className="w-full whitespace-nowrap rounded-full border border-black/20 bg-white px-2.5 py-2.5 text-center font-mono text-[10px] font-bold tracking-tight sm:w-auto sm:px-5 sm:text-xs sm:tracking-normal"
               >
                 Resume PDF
               </button>

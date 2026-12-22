@@ -49,14 +49,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="/models/sakthi_head.glb"
           as="fetch"
           crossOrigin="anonymous"
+          fetchPriority="high"
         />
         <link
           rel="preload"
-          href="/models/sakthi_animated.glb"
-          as="fetch"
-          crossOrigin="anonymous"
+          href="/worlds/vista_alpine_sea.jpg"
+          as="image"
+          fetchPriority="high"
         />
-        <link rel="preload" href="/worlds/vista_alpine_sea.jpg" as="image" />
       </head>
       <body className="min-h-full flex flex-col selection:bg-[#CEE49F] selection:text-[#0B0B0B]">
         <StudioCursor />

@@ -71,21 +71,27 @@ function regradeTextureToSakthiPhotos(
   const existing = kindMap.get(kind);
   if (existing) return existing;
 
+  const isMob = typeof window !== "undefined" && window.innerWidth < 768;
+  const maxTex = isMob ? 1024 : 2048;
+  const texScale = Math.min(1, maxTex / Math.max(w, h));
+  const tw = Math.max(4, Math.round(w * texScale));
+  const th = Math.max(4, Math.round(h * texScale));
+
   const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = tw;
+  canvas.height = th;
   const ctx = canvas.getContext("2d");
   if (!ctx) return rawTex;
 
-  ctx.drawImage(imgObj as CanvasImageSource, 0, 0, w, h);
-  const imgData = ctx.getImageData(0, 0, w, h);
+  ctx.drawImage(imgObj as CanvasImageSource, 0, 0, tw, th);
+  const imgData = ctx.getImageData(0, 0, tw, th);
   const px = imgData.data;
 
-  for (let y = 0; y < h; y++) {
-    const v = y / h;
-    for (let x = 0; x < w; x++) {
-      const u = x / w;
-      const idx = (y * w + x) * 4;
+  for (let y = 0; y < th; y++) {
+    const v = y / th;
+    for (let x = 0; x < tw; x++) {
+      const u = x / tw;
+      const idx = (y * tw + x) * 4;
       let r = px[idx];
       let g = px[idx + 1];
       let b = px[idx + 2];
@@ -199,7 +205,7 @@ function regradeTextureToSakthiPhotos(
   outTex.colorSpace = rawTex.colorSpace;
   outTex.wrapS = rawTex.wrapS;
   outTex.wrapT = rawTex.wrapT;
-  outTex.anisotropy = 8;
+  outTex.anisotropy = isMob ? 4 : 8;
   outTex.needsUpdate = true;
   kindMap.set(kind, outTex);
   return outTex;

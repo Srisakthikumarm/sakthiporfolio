@@ -46,3 +46,77 @@ export function scrollToTopSmooth(durationMs = 1550) {
   };
   raf = requestAnimationFrame(step);
 }
+
+let activeScrollLocks = 0;
+let savedScrollY = 0;
+let savedStyles: {
+  htmlOverflow: string;
+  htmlOverscroll: string;
+  bodyOverflow: string;
+  bodyPosition: string;
+  bodyTop: string;
+  bodyLeft: string;
+  bodyRight: string;
+  bodyWidth: string;
+} | null = null;
+
+/**
+ * Locks background viewport scrolling reliably on both desktop (Lenis + native wheel)
+ * and mobile (touch/overscroll) using a fixed-body anchor while preserving exact scrollY.
+ */
+export function acquireScrollLock(): () => void {
+  if (typeof window === "undefined") return () => {};
+
+  if (activeScrollLocks === 0) {
+    savedScrollY = window.scrollY;
+    savedStyles = {
+      htmlOverflow: document.documentElement.style.overflow,
+      htmlOverscroll: document.documentElement.style.overscrollBehavior,
+      bodyOverflow: document.body.style.overflow,
+      bodyPosition: document.body.style.position,
+      bodyTop: document.body.style.top,
+      bodyLeft: document.body.style.left,
+      bodyRight: document.body.style.right,
+      bodyWidth: document.body.style.width,
+    };
+
+    window.dispatchEvent(new CustomEvent("sakthi-scroll-lock", { detail: { locked: true } }));
+
+    document.documentElement.style.overflow = "hidden";
+    document.documentElement.style.overscrollBehavior = "none";
+    document.body.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+  }
+
+  activeScrollLocks += 1;
+  let released = false;
+
+  return () => {
+    if (released) return;
+    released = true;
+    activeScrollLocks = Math.max(0, activeScrollLocks - 1);
+    if (activeScrollLocks > 0 || !savedStyles) return;
+
+    const restoreY = savedScrollY;
+    const prev = savedStyles;
+    savedStyles = null;
+
+    document.documentElement.style.overflow = prev.htmlOverflow;
+    document.documentElement.style.overscrollBehavior = prev.htmlOverscroll;
+    document.body.style.overflow = prev.bodyOverflow;
+    document.body.style.position = prev.bodyPosition;
+    document.body.style.top = prev.bodyTop;
+    document.body.style.left = prev.bodyLeft;
+    document.body.style.right = prev.bodyRight;
+    document.body.style.width = prev.bodyWidth;
+
+    window.scrollTo(0, restoreY);
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new CustomEvent("sakthi-scroll-lock", { detail: { locked: false } }));
+    });
+  };
+}

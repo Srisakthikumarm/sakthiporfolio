@@ -95,7 +95,7 @@ export function PortfolioShell() {
     };
   }, []);
 
-  // Pause background Lenis smooth scroll whenever any modal/drawer is open so modal scrollbars work freely
+  // Pause background Lenis smooth scroll whenever any modal/drawer or certificate popup locks viewport
   useEffect(() => {
     const anyModalOpen = Boolean(selectedProject) || resumeOpen || paletteOpen || assistantOpen;
     if (anyModalOpen) {
@@ -104,6 +104,19 @@ export function PortfolioShell() {
       lenisRef.current?.start();
     }
   }, [selectedProject, resumeOpen, paletteOpen, assistantOpen]);
+
+  useEffect(() => {
+    const onLock = (e: Event) => {
+      const ce = e as CustomEvent<{ locked?: boolean }>;
+      if (ce.detail?.locked) {
+        lenisRef.current?.stop();
+      } else {
+        lenisRef.current?.start();
+      }
+    };
+    window.addEventListener("sakthi-scroll-lock", onLock);
+    return () => window.removeEventListener("sakthi-scroll-lock", onLock);
+  }, []);
 
   // Global keyboard shortcuts: Cmd/Ctrl+K and Escape
   useEffect(() => {

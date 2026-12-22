@@ -277,7 +277,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#CEE49F] px-6 py-3 font-mono text-xs font-bold text-[#0F0F0F] transition hover:brightness-95 disabled:opacity-50"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#CEE49F] px-6 py-3 font-mono text-xs font-bold text-[#0F0F0F] transition hover:brightness-95 disabled:opacity-50 sm:w-auto"
                   >
                     <span>{sending ? "Sending..." : "Send Postcard"}</span>
                     <Send className="h-3.5 w-3.5" />

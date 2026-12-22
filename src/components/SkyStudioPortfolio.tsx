@@ -553,9 +553,9 @@ export function SkyStudioPortfolio({
             </div>
 
             <div className="border-t border-black/10 pt-3 sm:pt-6">
-              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#8D8A84] sm:text-xs">
-                <span>OUTCOMES · {currentStory.badge}</span>
-                <span className="text-[#171717] font-bold">
+              <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-[#8D8A84] sm:text-xs sm:tracking-widest">
+                <span className="truncate">OUTCOMES · {currentStory.badge}</span>
+                <span className="shrink-0 whitespace-nowrap font-bold text-[#171717]">
                   {currentStory.code} / 0{IMPACT_STORIES.length}
                 </span>
               </div>
@@ -599,9 +599,12 @@ export function SkyStudioPortfolio({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-black/10 pt-3 sm:grid-cols-4 sm:gap-4 sm:pt-6">
+            <div className="grid grid-cols-2 gap-2 border-t border-black/10 pt-3 sm:grid-cols-4 sm:gap-4 sm:pt-6">
               {HERO_IMPACT_METRICS.map((m) => (
-                <div key={m.label}>
+                <div
+                  key={m.label}
+                  className="rounded-xl border border-black/5 bg-[#FAF8F4] px-3 py-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+                >
                   <div className="text-lg font-bold tracking-tight sm:text-2xl">
                     <ScrambleMetric value={m.value} />
                   </div>
@@ -615,7 +618,7 @@ export function SkyStudioPortfolio({
               <Link
                 href="/education"
                 onClick={() => playMicroClick()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-current/25 bg-white/85 px-4 py-2 font-mono text-[11px] font-bold transition hover:bg-[#171717] hover:text-[#CEE49F] md:bg-white/40 md:backdrop-blur-md"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-current/25 bg-white/85 px-4 py-2.5 font-mono text-[11px] font-bold transition hover:bg-[#171717] hover:text-[#CEE49F] sm:w-auto sm:py-2 md:bg-white/40 md:backdrop-blur-md"
               >
                 <span>Open Full Credentials Vault ↗</span>
               </Link>
@@ -741,7 +744,7 @@ export function SkyStudioPortfolio({
                         alt={proj.title}
                         className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                       />
-                      <span className="absolute bottom-2 right-2 rounded-full bg-[#DDE4C3] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0F0F0F]">
+                      <span className="absolute bottom-1.5 right-1.5 max-w-[calc(100%-12px)] truncate rounded-full bg-[#DDE4C3] px-2 py-0.5 font-mono text-[8.5px] font-bold text-[#0F0F0F] shadow-sm sm:bottom-2 sm:right-2 sm:max-w-[calc(100%-16px)] sm:px-2.5 sm:text-[10px]">
                         {proj.headlineMetric}
                       </span>
                     </div>

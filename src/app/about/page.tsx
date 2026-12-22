@@ -405,8 +405,8 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Hobby Inspector Card — Unique icon & frame design tailored per craft */}
-          <div className="grid items-start gap-10 border-t border-black/10 pt-14 lg:grid-cols-12">
+          {/* Hobby Inspector Card — Mobile Click-and-Dropdown Accordion + Desktop Side Preview */}
+          <div className="grid items-start gap-6 border-t border-black/10 pt-10 sm:gap-10 sm:pt-14 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <div className="font-sans text-xs font-medium text-[#6B6964]">
                 Beyond pixels · {selectedHobby.footerLabel}
@@ -415,13 +415,17 @@ export default function AboutPage() {
                 Personal{" "}
                 <span className="font-serif font-normal italic">Hobbies.</span>
               </h2>
+              <p className="text-xs text-[#171717]/65 lg:hidden">
+                Tap any hobby below to open its studio card right in place.
+              </p>
 
+              {/* Desktop Static Side Preview Card */}
               {(() => {
                 const HobbyBadgeIcon = selectedHobby.headerIcon;
                 const ft = selectedHobby.frameType;
                 return (
                   <div
-                    className={`relative mt-6 overflow-hidden rounded-3xl border bg-gradient-to-br p-7 text-[#FFFAF3] shadow-xl ${selectedHobby.tint} ${
+                    className={`relative mt-6 hidden overflow-hidden rounded-3xl border bg-gradient-to-br p-7 text-[#FFFAF3] shadow-xl lg:block ${selectedHobby.tint} ${
                       ft === "fieldnote"
                         ? "border-amber-200/25 ring-1 ring-inset ring-amber-200/15"
                         : ft === "blueprint"
@@ -503,38 +507,116 @@ export default function AboutPage() {
               {HOBBIES.map((hobby) => {
                 const active = hobby.num === activeHobby;
                 const Icon = hobby.icon;
+                const HobbyBadgeIcon = hobby.headerIcon;
+                const ft = hobby.frameType;
                 return (
-                  <button
-                    key={hobby.num}
-                    onClick={() => {
-                      playMicroClick(640);
-                      setActiveHobby(hobby.num);
-                    }}
-                    className={`group flex w-full items-center justify-between gap-4 py-5 text-left transition ${
-                      active ? "opacity-100" : "opacity-75 hover:opacity-100"
-                    }`}
-                  >
-                    <div className="flex items-baseline gap-5">
-                      <span className={`font-mono text-xs font-bold ${active ? "text-[#171717]" : "text-[#8D8A84]"}`}>
-                        {hobby.num}
-                      </span>
-                      <div>
-                        <div className="text-2xl font-semibold tracking-tight transition-transform group-hover:translate-x-1 sm:text-3xl">
-                          {hobby.title}
-                        </div>
-                        <div className="mt-0.5 text-xs text-[#171717]/70">{hobby.subtitle}</div>
-                      </div>
-                    </div>
-                    <span
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${
-                        active
-                          ? "scale-110 border-[#171717] bg-[#CEE49F] text-[#0F0F0F]"
-                          : "border-black/15 bg-white group-hover:bg-[#171717] group-hover:text-white"
+                  <div key={hobby.num} className="py-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playMicroClick(640);
+                        setActiveHobby(hobby.num);
+                      }}
+                      className={`group flex w-full items-center justify-between gap-4 py-4 text-left transition sm:py-5 ${
+                        active ? "opacity-100" : "opacity-75 hover:opacity-100"
                       }`}
                     >
-                      <Icon className="h-4 w-4" />
-                    </span>
-                  </button>
+                      <div className="flex items-baseline gap-4 sm:gap-5">
+                        <span className={`font-mono text-xs font-bold ${active ? "text-[#171717]" : "text-[#8D8A84]"}`}>
+                          {hobby.num}
+                        </span>
+                        <div>
+                          <div className="text-xl font-semibold tracking-tight transition-transform group-hover:translate-x-1 sm:text-3xl">
+                            {hobby.title}
+                          </div>
+                          <div className="mt-0.5 text-xs text-[#171717]/70">{hobby.subtitle}</div>
+                        </div>
+                      </div>
+                      <span
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${
+                          active
+                            ? "scale-110 border-[#171717] bg-[#CEE49F] text-[#0F0F0F]"
+                            : "border-black/15 bg-white group-hover:bg-[#171717] group-hover:text-white"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </span>
+                    </button>
+
+                    {/* Mobile Inline Dropdown Detail Card (only visible below lg) */}
+                    {active && (
+                      <div
+                        className={`relative mb-4 overflow-hidden rounded-2xl border bg-gradient-to-br p-5 text-[#FFFAF3] shadow-lg lg:hidden ${hobby.tint} ${
+                          ft === "fieldnote"
+                            ? "border-amber-200/25 ring-1 ring-inset ring-amber-200/15"
+                            : ft === "blueprint"
+                            ? "border-sky-300/25"
+                            : ft === "equalizer"
+                            ? "border-emerald-300/25"
+                            : "border-white/15"
+                        }`}
+                      >
+                        {ft === "camera" && (
+                          <>
+                            <span className="pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 border-t-2 border-l-2 border-[#DDE4C3]/80" />
+                            <span className="pointer-events-none absolute top-3 right-3 h-3.5 w-3.5 border-t-2 border-r-2 border-[#DDE4C3]/80" />
+                            <span className="pointer-events-none absolute bottom-3 left-3 h-3.5 w-3.5 border-b-2 border-l-2 border-[#DDE4C3]/80" />
+                            <span className="pointer-events-none absolute bottom-3 right-3 h-3.5 w-3.5 border-b-2 border-r-2 border-[#DDE4C3]/80" />
+                          </>
+                        )}
+                        {ft === "blueprint" && (
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-2 rounded-xl border border-dashed border-sky-300/25"
+                          />
+                        )}
+                        {ft === "dotgrid" && (
+                          <div
+                            aria-hidden="true"
+                            style={{
+                              backgroundImage: "radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px)",
+                              backgroundSize: "14px 14px",
+                            }}
+                            className="pointer-events-none absolute inset-0"
+                          />
+                        )}
+                        {ft === "equalizer" && (
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-5 top-2.5 flex h-1 gap-1.5 opacity-60"
+                          >
+                            <span className="h-full flex-1 rounded-full bg-emerald-300/50" />
+                            <span className="h-full flex-1 rounded-full bg-emerald-300/80" />
+                            <span className="h-full flex-1 rounded-full bg-emerald-300/40" />
+                            <span className="h-full flex-1 rounded-full bg-emerald-300/70" />
+                          </div>
+                        )}
+                        {ft === "fieldnote" && (
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-2.5 rounded-xl border border-amber-100/15"
+                          />
+                        )}
+
+                        <div className="relative z-10 flex items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#DDE4C3]">
+                          <span>
+                            {hobby.num} · {hobby.badge}
+                          </span>
+                          <HobbyBadgeIcon
+                            className={`h-4 w-4 shrink-0 ${ft === "camera" ? "animate-spin" : ""}`}
+                            style={ft === "camera" ? { animationDuration: "12s" } : undefined}
+                          />
+                        </div>
+                        <p className="relative z-10 mt-3 text-xs leading-relaxed text-white/85">
+                          {hobby.detail}
+                        </p>
+                        <div className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-2.5 font-mono text-[9.5px] text-[#DDE4C3]">
+                          <span>{hobby.spec}</span>
+                          <span>{hobby.footerLabel}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
