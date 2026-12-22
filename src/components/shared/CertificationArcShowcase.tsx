@@ -278,7 +278,7 @@ export function CertificationArcShowcase({
                     alt={`${cert.title} certificate`}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   />
-                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[#171717]/85 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase text-[#CEE49F] backdrop-blur">
+                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[#171717]/90 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase text-[#CEE49F] md:bg-[#171717]/85 md:backdrop-blur">
                     <Award className="h-3 w-3" />
                     CERT {cert.code}
                   </span>
@@ -309,17 +309,17 @@ export function CertificationArcShowcase({
 
         {/* Active Credential Spotlight Strip + LinkedIn Sync Status */}
         {activeCert && (
-          <div className="relative z-30 mt-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-current/15 bg-white/85 px-4 py-3 text-[#171717] backdrop-blur-md">
-            <div className="min-w-0 flex-1">
+          <div className="relative z-30 mt-3 flex flex-col gap-3 rounded-2xl border border-current/15 bg-white/95 px-4 py-3.5 text-[#171717] sm:flex-row sm:items-center sm:justify-between md:bg-white/85 md:backdrop-blur-md">
+            <div className="min-w-0 w-full sm:flex-1">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase text-[#8D8A84]">
-                <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
-                <span>ACTIVE CREDENTIAL · {activeCert.provider}</span>
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+                <span className="truncate">ACTIVE CREDENTIAL · {activeCert.provider}</span>
               </div>
-              <p className="mt-0.5 text-xs font-medium leading-snug text-[#171717]/85">
+              <p className="mt-1 text-xs font-medium leading-relaxed text-[#171717]/85">
                 {activeCert.takeaway}
               </p>
             </div>
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
               <button
                 type="button"
                 onClick={() => {

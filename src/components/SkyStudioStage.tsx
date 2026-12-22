@@ -750,11 +750,13 @@ export function SkyStudioStage({
         window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
 
       renderer = new THREE.WebGLRenderer({
-        antialias: !isTouchOrSmall,
+        antialias: true,
         alpha: true,
         powerPreference: "high-performance",
       });
-      renderer.setPixelRatio(isTouchOrSmall ? 1 : Math.min(window.devicePixelRatio, 1.25));
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, isTouchOrSmall ? 1.55 : 1.25)
+      );
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.autoClear = false;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;

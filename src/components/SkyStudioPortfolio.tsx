@@ -614,7 +614,7 @@ export function SkyStudioPortfolio({
               <Link
                 href="/education"
                 onClick={() => playMicroClick()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-current/25 bg-white/40 px-4 py-2 font-mono text-[11px] font-bold backdrop-blur-md transition hover:bg-[#171717] hover:text-[#CEE49F]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-current/25 bg-white/85 px-4 py-2 font-mono text-[11px] font-bold transition hover:bg-[#171717] hover:text-[#CEE49F] md:bg-white/40 md:backdrop-blur-md"
               >
                 <span>Open Full Credentials Vault ↗</span>
               </Link>
@@ -658,7 +658,7 @@ export function SkyStudioPortfolio({
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-4 font-mono text-[11px] font-bold tracking-widest text-[#171717]/75">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-3 font-mono text-[10px] font-bold tracking-widest text-[#171717]/75 sm:gap-4 sm:pt-4 sm:text-[11px]">
             <span>UI/UX DESIGNER · BENGALURU</span>
             <Link
               href="/services"

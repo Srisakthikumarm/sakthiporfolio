@@ -65,11 +65,13 @@ export function SakthiPoseCanvas({
         window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
 
       renderer = new THREE.WebGLRenderer({
-        antialias: !isTouchOrSmall,
+        antialias: true,
         alpha: true,
         powerPreference: "high-performance",
       });
-      renderer.setPixelRatio(isTouchOrSmall ? 1 : Math.min(window.devicePixelRatio, 1.35));
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, isTouchOrSmall ? 1.6 : 1.35)
+      );
       renderer.setSize(host.clientWidth, host.clientHeight, false);
       renderer.domElement.style.display = "block";
       renderer.domElement.style.width = "100%";
