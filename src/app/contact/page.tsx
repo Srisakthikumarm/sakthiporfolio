@@ -208,7 +208,7 @@ export default function ContactPage() {
                         const slotNote = `\n\nPreferred call slot: ${activeSlot.label} (${activeSlot.format}).`;
                         setMessage(`${st.prompt}${slotNote}`);
                       }}
-                      className={`truncate rounded-full px-3 py-2 text-center font-mono text-[10px] font-bold transition sm:px-3.5 sm:py-1.5 sm:text-[11px] ${
+                      className={`flex min-h-[40px] items-center justify-center rounded-2xl px-2.5 py-1.5 text-center font-mono text-[10px] font-bold leading-tight transition sm:min-h-0 sm:rounded-full sm:px-3.5 sm:py-1.5 sm:text-[11px] ${
                         selectedIntent === st.id
                           ? "bg-[#171717] text-[#CEE49F]"
                           : "border border-black/15 bg-white hover:bg-[#DDE4C3]"

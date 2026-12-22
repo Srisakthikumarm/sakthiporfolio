@@ -1323,11 +1323,12 @@ export function SkyStudioStage({
             const recentlyPulled = now - orbitPullTimeRef.current < 760;
             pose = recentlyPulled ? "pull_card" : "orbit";
             const exitSub = smoothstep(0.68, 0.96, prog);
+            const workRestY = isMobile ? -0.44 : isStacked ? -0.72 : -1.02;
             showAvatar = prog < 0.96;
             targetX = 0;
-            targetY = lerp(-1.02, -3.2, exitSub);
+            targetY = lerp(workRestY, -3.2, exitSub);
             targetZ = -0.35;
-            targetScale = 1.22 * mobileScale;
+            targetScale = (isMobile ? 1.16 : 1.22) * mobileScale;
           }
         } else if (idx === 4) {
           pose = "present";

@@ -144,11 +144,11 @@ export default function EducationPage() {
                 <p className="mt-2 text-sm leading-relaxed text-white/80">
                   {activeMilestone.detail}
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
                   {activeMilestone.tags.map((tg) => (
                     <span
                       key={tg}
-                      className="rounded-full border border-white/15 bg-white/10 px-3 py-1 font-mono text-[10px] font-bold text-[#CEE49F]"
+                      className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-center font-mono text-[10px] font-bold text-[#CEE49F] last:odd:col-span-2 sm:py-1 sm:last:odd:col-span-1"
                     >
                       {tg}
                     </span>
@@ -202,7 +202,7 @@ export default function EducationPage() {
                     <Link2 className="h-3.5 w-3.5 text-[#171717]" />
                     CREDENTIAL → PRODUCTION OUTCOME TRACE
                   </span>
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap">
                     {PROOF_CHAINS.map((pc) => (
                       <button
                         key={pc.id}
@@ -211,7 +211,7 @@ export default function EducationPage() {
                           playMicroClick(660);
                           setProofChainId(pc.id);
                         }}
-                        className={`rounded-full px-3 py-1 font-mono text-[10px] font-bold transition ${
+                        className={`rounded-full px-3 py-1.5 text-center font-mono text-[10px] font-bold transition last:odd:col-span-2 sm:py-1 sm:last:odd:col-span-1 ${
                           proofChainId === pc.id
                             ? "bg-[#171717] text-[#CEE49F]"
                             : "border border-black/10 bg-white hover:bg-[#DDE4C3]"

@@ -710,10 +710,10 @@ export function SkyStudioPortfolio({
                 const isMobOrbit = viewportW < 640;
                 const radiusX = isMobOrbit ? Math.max(100, Math.min(viewportW * 0.29, 136)) : viewportW < 1024 ? 260 : 460;
                 const radiusZ = isMobOrbit ? 120 : 240;
-                const radiusY = isMobOrbit ? 32 : 76;
+                const radiusY = isMobOrbit ? 24 : 76;
                 const x = Number((Math.sin(theta) * radiusX).toFixed(1));
                 const z = Math.cos(theta) * radiusZ;
-                const y = Number((Math.cos(theta) * radiusY + (isMobOrbit ? 8 : 18)).toFixed(1));
+                const y = Number((Math.cos(theta) * radiusY + (isMobOrbit ? 64 : 18)).toFixed(1));
                 const depthNorm = (z + radiusZ) / (2 * radiusZ); // 0 back .. 1 front
                 const scale = Number((0.56 + depthNorm * 0.3).toFixed(3));
                 const rotY = Number((-Math.sin(theta) * 18).toFixed(2));
@@ -866,11 +866,11 @@ export function SkyStudioPortfolio({
                     </li>
                   ))}
                 </ul>
-                <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
+                <div className="mt-5 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-4 sm:flex sm:flex-wrap">
                   {exp.stack.map((s) => (
                     <span
                       key={s}
-                      className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[10px] text-white/75"
+                      className="flex items-center justify-center rounded-full border border-white/15 bg-black/40 px-2.5 py-1.5 text-center font-mono text-[10px] text-white/75 last:odd:col-span-2 sm:py-1 sm:last:odd:col-span-1"
                     >
                       {s}
                     </span>
@@ -935,7 +935,7 @@ export function SkyStudioPortfolio({
 
             {/* Mobile Tabbed View so 3 skill groups never overflow 100vh on 375px screens */}
             <div className="space-y-3 sm:hidden">
-              <div className="flex flex-wrap gap-1.5">
+              <div className="grid grid-cols-3 gap-1.5">
                 {SKILL_GROUPS.map((grp, idx) => (
                   <button
                     key={grp.id}
@@ -944,7 +944,7 @@ export function SkyStudioPortfolio({
                       playMicroClick(620 + idx * 40);
                       setMobileSkillIdx(idx);
                     }}
-                    className={`rounded-full px-3 py-1 font-mono text-[10px] font-bold transition ${
+                    className={`whitespace-nowrap rounded-full px-2 py-1.5 text-center font-mono text-[10px] font-bold transition ${
                       mobileSkillIdx === idx
                         ? isWarmDayOrSunset
                           ? "bg-[#18181B] text-[#FAF8F4]"
@@ -952,7 +952,7 @@ export function SkyStudioPortfolio({
                         : "border border-current/20 bg-white/15"
                     }`}
                   >
-                    {grp.title.split("&")[0].trim()}
+                    {idx === 2 ? "Tools & AI" : grp.title.split("&")[0].trim()}
                   </button>
                 ))}
               </div>

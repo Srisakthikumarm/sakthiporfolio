@@ -138,12 +138,12 @@ export default function PlaygroundPage() {
                 </h1>
               </div>
 
-              <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center">
+              <div className="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center">
                 {/* Concert Stage Lighting Mood Switcher */}
                 <div
-                  className={`flex items-center gap-1 rounded-full border p-1 backdrop-blur-md ${mood.pillSurface}`}
+                  className={`grid w-full grid-cols-[auto_1fr_1fr_1fr] items-center gap-1 rounded-full border p-1 backdrop-blur-md sm:flex sm:w-auto ${mood.pillSurface}`}
                 >
-                  <Sun className="ml-2 h-3.5 w-3.5 opacity-80" />
+                  <Sun className="mx-1.5 h-3.5 w-3.5 shrink-0 opacity-80 sm:ml-2 sm:mr-0" />
                   {STAGE_MOODS.map((s) => (
                     <button
                       key={s.id}
@@ -152,7 +152,7 @@ export default function PlaygroundPage() {
                         playMicroClick(620);
                         setStageMood(s.id);
                       }}
-                      className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[10px] font-bold transition ${
+                      className={`cursor-pointer rounded-full px-3 py-1.5 text-center font-mono text-[10px] font-bold transition sm:py-1 ${
                         stageMood === s.id
                           ? "bg-[#CEE49F] text-[#0F0F0F] shadow-sm"
                           : "opacity-80 hover:bg-white/15 hover:opacity-100"
@@ -163,11 +163,11 @@ export default function PlaygroundPage() {
                   ))}
                 </div>
 
-                <MagneticPill>
+                <MagneticPill className="w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={togglePlay}
-                    className={`inline-flex w-[166px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 font-mono text-xs font-bold shadow-md transition ${
+                    className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 font-mono text-xs font-bold shadow-md transition sm:w-[166px] ${
                       isPlaying
                         ? "bg-[#CEE49F] text-[#0F0F0F] ring-2 ring-[#171717]/15"
                         : "bg-[#171717] text-[#CEE49F] hover:scale-[1.02]"

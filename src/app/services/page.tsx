@@ -116,9 +116,9 @@ export default function ServicesPage() {
   return (
     <SubpageWrapper>
       {({ onOpenAssistant, onOpenResume }) => (
-        <section className="mx-auto max-w-7xl space-y-12 px-4 py-6 sm:space-y-16 sm:px-10 sm:py-8">
+        <section className="mx-auto max-w-7xl space-y-12 overflow-x-clip px-3.5 py-6 sm:space-y-16 sm:px-10 sm:py-8">
           {/* Interactive Dark Sprint Blueprint Builder Stage with Vanta Volumetric Fog */}
-          <div className="relative grid items-center gap-6 overflow-hidden rounded-[1.8rem] bg-[#111215] p-5 text-[#FFFAF3] shadow-2xl sm:gap-8 sm:rounded-[2.4rem] sm:p-10 lg:grid-cols-12">
+          <div className="relative grid w-full min-w-0 items-center gap-6 overflow-hidden rounded-[1.8rem] bg-[#111215] p-4 text-[#FFFAF3] shadow-2xl sm:gap-8 sm:rounded-[2.4rem] sm:p-10 lg:grid-cols-12">
             <VantaFogBackdrop
               highlightColor={0xcee49f}
               midtoneColor={0x1b2b25}
@@ -126,9 +126,9 @@ export default function ServicesPage() {
               baseColor={0x111215}
               speed={0.9}
             />
-            <div className="relative z-10 space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#CEE49F]">
-                <Sliders className="h-3.5 w-3.5" />
+            <div className="relative z-10 min-w-0 space-y-5 sm:space-y-6 lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#CEE49F] sm:tracking-[0.22em]">
+                <Sliders className="h-3.5 w-3.5 shrink-0" />
                 <span>INTERACTIVE SPRINT BLUEPRINT BUILDER</span>
               </div>
 
@@ -149,26 +149,26 @@ export default function ServicesPage() {
                     <button
                       key={m.id}
                       onClick={() => toggleScope(m)}
-                      className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-left transition ${
+                      className={`flex min-w-0 items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-left transition sm:px-4 sm:py-3 ${
                         on
                           ? "border-[#CEE49F] bg-[#CEE49F] text-[#0F0F0F] shadow-md"
                           : "border-white/15 bg-white/5 text-white/80 hover:bg-white/10"
                       }`}
                     >
-                      <div>
+                      <div className="min-w-0">
                         <div className="text-xs font-bold sm:text-sm">{m.label}</div>
                         <div className={`font-mono text-[10px] ${on ? "text-[#0F0F0F]/75" : "text-white/50"}`}>
                           ~{m.days} workdays
                         </div>
                       </div>
-                      <CheckCircle2 className={`h-4 w-4 ${on ? "opacity-100" : "opacity-30"}`} />
+                      <CheckCircle2 className={`h-4 w-4 shrink-0 ${on ? "opacity-100" : "opacity-30"}`} />
                     </button>
                   );
                 })}
               </div>
 
               {/* Computed Blueprint Summary Readout */}
-              <div className="rounded-2xl border border-white/15 bg-black/50 p-4">
+              <div className="rounded-2xl border border-white/15 bg-black/50 p-3.5 sm:p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-bold">
                   <span className="text-[#CEE49F]">
                     ESTIMATED SPRINT: {totalDays} DAYS · {activeMods.length} MODULES
@@ -191,10 +191,10 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <div className="relative z-10 space-y-4 rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm lg:col-span-5">
+            <div className="relative z-10 min-w-0 space-y-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur-sm sm:space-y-4 sm:rounded-3xl sm:p-5 lg:col-span-5">
               <SakthiPoseCanvas
                 pose="desk"
-                className="h-64 w-full sm:h-72"
+                className="h-60 w-full sm:h-72"
                 scale={1.16}
                 cameraZ={4.3}
                 cameraY={0.12}
@@ -202,13 +202,13 @@ export default function ServicesPage() {
               />
 
               {/* Live Design Token & WCAG Contrast Sandbox (Unique to Services) */}
-              <div className="space-y-3 rounded-2xl border border-white/15 bg-black/55 p-4">
-                <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-white/70">
+              <div className="min-w-0 space-y-3 rounded-2xl border border-white/15 bg-black/55 p-3 sm:p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-white/70">
                   <span className="inline-flex min-w-0 items-center gap-1.5">
                     <Eye className="h-3.5 w-3.5 shrink-0 text-[#CEE49F]" />
                     <span className="truncate">LIVE TOKEN &amp; WCAG SANDBOX</span>
                   </span>
-                  <span className="shrink-0 whitespace-nowrap rounded-full bg-white/10 px-2.5 py-0.5 text-[#CEE49F]">
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-white/10 px-2 py-0.5 text-[9.5px] text-[#CEE49F] sm:px-2.5 sm:text-[10px]">
                     {activeAccent.ratio}
                   </span>
                 </div>
@@ -246,7 +246,7 @@ export default function ServicesPage() {
                         playMicroClick(620);
                         setTokenRadiusId(rad.id);
                       }}
-                      className={`whitespace-nowrap rounded-full border px-2 py-1.5 text-center font-mono text-[10px] font-bold transition sm:px-2.5 sm:py-1 ${
+                      className={`whitespace-nowrap rounded-full border px-1.5 py-1.5 text-center font-mono text-[9.5px] font-bold transition sm:px-2.5 sm:py-1 sm:text-[10px] ${
                         tokenRadiusId === rad.id
                           ? "border-[#CEE49F] bg-[#CEE49F]/15 text-[#CEE49F]"
                           : "border-white/10 text-white/55 hover:text-white"
@@ -259,7 +259,7 @@ export default function ServicesPage() {
 
                 <div
                   style={{ borderRadius: activeRadius.px }}
-                  className="flex items-center justify-between border border-white/15 bg-white/5 px-3.5 py-2.5"
+                  className="flex flex-wrap items-center justify-between gap-2 border border-white/15 bg-white/5 px-3 py-2 sm:px-3.5 sm:py-2.5"
                 >
                   <div className="text-[11px] font-medium text-white/85">
                     Primary CTA Token Preview
@@ -275,7 +275,7 @@ export default function ServicesPage() {
                       color: activeAccent.ink,
                       borderRadius: activeRadius.px,
                     }}
-                    className="px-3.5 py-1.5 font-mono text-[10px] font-bold shadow transition hover:brightness-95"
+                    className="whitespace-nowrap px-3.5 py-1.5 font-mono text-[10px] font-bold shadow transition hover:brightness-95"
                   >
                     Ship Build ↗
                   </button>
@@ -364,14 +364,14 @@ export default function ServicesPage() {
                 {PROCESS_STEPS.map((s) => `${s.step} ${s.title}`).join(" → ")}
               </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <MagneticPill>
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:gap-3">
+              <MagneticPill className="w-full sm:w-auto">
                 <button
                   onClick={() => {
                     playMicroClick();
                     onOpenAssistant();
                   }}
-                  className="rounded-full bg-[#171717] px-5 py-2.5 font-mono text-xs font-bold text-[#CEE49F]"
+                  className="w-full whitespace-nowrap rounded-full bg-[#171717] px-3.5 py-2.5 text-center font-mono text-[11px] font-bold text-[#CEE49F] sm:w-auto sm:px-5 sm:text-xs"
                 >
                   Schedule Interview
                 </button>
@@ -381,7 +381,7 @@ export default function ServicesPage() {
                   playMicroClick();
                   onOpenResume();
                 }}
-                className="rounded-full border border-black/20 bg-white px-5 py-2.5 font-mono text-xs font-bold"
+                className="w-full whitespace-nowrap rounded-full border border-black/20 bg-white px-3.5 py-2.5 text-center font-mono text-[11px] font-bold sm:w-auto sm:px-5 sm:text-xs"
               >
                 Resume PDF
               </button>

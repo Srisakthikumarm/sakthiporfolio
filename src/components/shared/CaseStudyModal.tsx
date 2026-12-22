@@ -56,11 +56,11 @@ export function CaseStudyModal({
           >
             {/* Top Sticky Header */}
             <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-white/10 bg-[#0E0E10]/95 px-4 py-3 sm:px-6 sm:py-4 md:bg-[#0E0E10]/90 md:backdrop-blur-xl">
-              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 sm:flex-nowrap sm:gap-3">
                 <span className="shrink-0 whitespace-nowrap rounded-full bg-[#CEE49F] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0B0B0B] sm:text-[11px]">
                   CASE STUDY {project.code}
                 </span>
-                <span className="truncate font-mono text-[10px] uppercase tracking-wider text-white/60 sm:text-xs">
+                <span className="font-mono text-[9.5px] uppercase tracking-wider text-white/60 sm:truncate sm:text-xs">
                   {project.category} · {project.year}
                 </span>
               </div>
@@ -194,11 +194,11 @@ export function CaseStudyModal({
 
               {/* External Connections */}
               <div className="flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] text-white/70 sm:text-[11px]"
+                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-center font-mono text-[10px] text-white/70 last:odd:col-span-2 sm:py-1 sm:text-[11px] sm:last:odd:col-span-1"
                     >
                       {tag}
                     </span>
