@@ -34,6 +34,7 @@ export function BlurSplitText({
     () => {
       const el = wrapRef.current;
       if (!el || prefersReducedMotion()) return;
+      if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768) return;
       const targets = el.querySelectorAll<HTMLElement>("[data-word]");
       if (targets.length === 0) return;
 

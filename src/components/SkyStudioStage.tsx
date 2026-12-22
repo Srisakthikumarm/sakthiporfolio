@@ -57,6 +57,7 @@ const SKY_FRAG = `
   uniform sampler2D uWorldTex;
   uniform float uTexReady;
   uniform float uHoliday;
+  uniform float uMobile;
   varying vec2 vUv;
 
   float hash(vec2 p) {
@@ -96,6 +97,10 @@ const SKY_FRAG = `
     return v;
   }
 
+  float fbm2(vec2 p) {
+    return 0.5 * noise(p) + 0.25 * noise(p * 2.04 + vec2(1.7, 9.2));
+  }
+
   float segDist(vec2 p, vec2 a, vec2 b) {
     vec2 pa = p - a, ba = b - a;
     float h = clamp(dot(pa, ba) / max(dot(ba, ba), 0.0001), 0.0, 1.0);
@@ -111,41 +116,41 @@ const SKY_FRAG = `
       return;
     }
 
-    // 1) Interactive Cursor Field: Parting Clouds + Open-Sky Airflow Wind Ribbons
+    // 1) Interactive Cursor Field: Parting Clouds + Open-Sky Airflow Wind Ribbons (desktop pointer)
     float cloudClear = 0.0;
     float skyWindRibbon = 0.0;
     vec2 skyPush = vec2(0.0);
-    for (int i = 0; i < 6; i++) {
-      vec4 tp = uTrail[i];
-      if (tp.w > 0.01) {
-        vec2 tDiff = vec2((uv.x - tp.x) * uAspect, uv.y - tp.y);
-        float tDist = length(tDiff);
-        // Moving cursor parts/clears clouds smoothly along its trail
-        float clearEnv = smoothstep(0.14, 0.02, tDist) * tp.w * min(1.0, tp.z * 0.45 + 0.35);
-        cloudClear = max(cloudClear, clearEnv);
-        skyPush += normalize(tDiff + vec2(0.0001)) * clearEnv * 0.028;
+    if (uMobile < 0.5) {
+      for (int i = 0; i < 6; i++) {
+        vec4 tp = uTrail[i];
+        if (tp.w > 0.01) {
+          vec2 tDiff = vec2((uv.x - tp.x) * uAspect, uv.y - tp.y);
+          float tDist = length(tDiff);
+          float clearEnv = smoothstep(0.14, 0.02, tDist) * tp.w * min(1.0, tp.z * 0.45 + 0.35);
+          cloudClear = max(cloudClear, clearEnv);
+          skyPush += normalize(tDiff + vec2(0.0001)) * clearEnv * 0.028;
 
-        // Delicate empty-sky airflow wind streaks trailing cursor movement
-        vec2 mDiff = vec2((uMouse.x - tp.x) * uAspect, uMouse.y - tp.y);
-        float mLen = length(mDiff);
-        if (mLen > 0.004 && tp.z > 0.04) {
-          vec2 dir = mDiff / mLen;
-          vec2 perpDir = vec2(-dir.y, dir.x);
-          float along = dot(tDiff, dir);
-          float crossDist = dot(tDiff, perpDir);
-          float wave = sin(along * 46.0 - uTime * 8.0 + float(i)) * 0.0045;
-          float line1 = exp(-pow((crossDist - wave) / 0.0022, 2.0));
-          float line2 = exp(-pow((crossDist + 0.012 + wave * 0.7) / 0.0018, 2.0)) * 0.65;
-          float segMask = exp(-pow(along / 0.055, 2.0)) * smoothstep(0.0, 0.65, tp.w) * min(1.0, tp.z * 0.4);
-          skyWindRibbon += (line1 + line2) * segMask;
+          vec2 mDiff = vec2((uMouse.x - tp.x) * uAspect, uMouse.y - tp.y);
+          float mLen = length(mDiff);
+          if (mLen > 0.004 && tp.z > 0.04) {
+            vec2 dir = mDiff / mLen;
+            vec2 perpDir = vec2(-dir.y, dir.x);
+            float along = dot(tDiff, dir);
+            float crossDist = dot(tDiff, perpDir);
+            float wave = sin(along * 46.0 - uTime * 8.0 + float(i)) * 0.0045;
+            float line1 = exp(-pow((crossDist - wave) / 0.0022, 2.0));
+            float line2 = exp(-pow((crossDist + 0.012 + wave * 0.7) / 0.0018, 2.0)) * 0.65;
+            float segMask = exp(-pow(along / 0.055, 2.0)) * smoothstep(0.0, 0.65, tp.w) * min(1.0, tp.z * 0.4);
+            skyWindRibbon += (line1 + line2) * segMask;
+          }
         }
       }
     }
 
     vec2 liqUv = uv + skyPush * smoothstep(0.28, 0.72, uv.y);
     vec2 drift = vec2(uTime * 0.012, uTime * 0.003) + (uMouse - 0.5) * 0.018;
-    float c1 = fbm(liqUv * vec2(2.4, 3.6) + drift);
-    float c2 = fbm(liqUv * vec2(5.2, 7.0) - drift * 0.45 + c1 * 0.65);
+    float c1 = uMobile > 0.5 ? fbm2(liqUv * vec2(2.4, 3.6) + drift) : fbm(liqUv * vec2(2.4, 3.6) + drift);
+    float c2 = uMobile > 0.5 ? fbm2(liqUv * vec2(5.2, 7.0) - drift * 0.45 + c1 * 0.65) : fbm(liqUv * vec2(5.2, 7.0) - drift * 0.45 + c1 * 0.65);
     float cloudDensity = uWeather < 0.5 ? 0.30 : (uWeather < 1.5 ? 0.66 : 0.86);
     float cloudBase = c1 * 0.68 + c2 * 0.38;
     float cloudMask = smoothstep(0.66 - cloudDensity * 0.42, 0.94 - cloudDensity * 0.24, cloudBase);
@@ -173,7 +178,7 @@ const SKY_FRAG = `
     vec2 aspUv = vec2(uv.x * uAspect, uv.y);
     vec2 lightScreenPos = mix(vec2(moonPos.x * uAspect, moonPos.y), vec2(sunPos.x * uAspect, sunPos.y), clamp(isDaytime + sunsetBand * 0.8, 0.0, 1.0));
     vec2 toLight = normalize(lightScreenPos - aspUv + vec2(0.0001));
-    float cShadowSample = fbm((liqUv + toLight * vec2(0.025, 0.025)) * vec2(2.4, 3.6) + drift);
+    float cShadowSample = uMobile > 0.5 ? c1 * 1.04 : fbm((liqUv + toLight * vec2(0.025, 0.025)) * vec2(2.4, 3.6) + drift);
     float cloudLit = clamp((cShadowSample - c1) * 3.6 + 0.55, 0.0, 1.0);
 
     // 3) Atmospheric Sky Scattering, Volumetric Self-Lit Clouds & Deep Starfield
@@ -346,7 +351,7 @@ const SKY_FRAG = `
       float rippleDispX = 0.0;
       float rippleDispY = 0.0;
       float rippleGlint = 0.0;
-      if (rawWaterMask > 0.02) {
+      if (rawWaterMask > 0.02 && uMobile < 0.5) {
         for (int i = 0; i < 6; i++) {
           vec4 tp = uTrail[i];
           if (tp.w > 0.01) {
@@ -525,19 +530,20 @@ const SKY_FRAG = `
 
       if (abs(uWeather - 2.0) < 0.45) {
         // Interactive mist parting gently around pointer
-        float mistClear = smoothstep(0.16, 0.02, curDist) * 0.45;
-        float m1 = fbm(uv * vec2(3.2, 5.0) + vec2(uTime * 0.04, 0.0));
+        float mistClear = uMobile > 0.5 ? 0.0 : smoothstep(0.16, 0.02, curDist) * 0.45;
+        float m1 = uMobile > 0.5 ? fbm2(uv * vec2(3.2, 5.0) + vec2(uTime * 0.04, 0.0)) : fbm(uv * vec2(3.2, 5.0) + vec2(uTime * 0.04, 0.0));
         float mist = smoothstep(0.60, 0.02, uv.y) * (0.30 + 0.32 * m1) * (1.0 - mistClear);
         col = mix(col, vec3(0.89, 0.92, 0.95) * mix(1.0, 0.30, nightBand), mist * uWorldBlend);
       } else if (uWeather > 2.5 && uWeather < 4.5) {
         // Rain scatters & deflects outward around the moving cursor!
-        float rainClear = smoothstep(0.035, 0.125, curDist);
-        float scatterAmt = smoothstep(0.16, 0.015, curDist);
+        float rainClear = uMobile > 0.5 ? 1.0 : smoothstep(0.035, 0.125, curDist);
+        float scatterAmt = uMobile > 0.5 ? 0.0 : smoothstep(0.16, 0.015, curDist);
         vec2 rainUv = uv + curDir * scatterAmt * 0.035;
 
         float wind = 0.095 * rainUv.y;
         float rainAcc = 0.0;
         for (int layer = 0; layer < 3; layer++) {
+          if (uMobile > 0.5 && layer == 2) break;
           float lf = float(layer);
           float scaleX = 52.0 + lf * 38.0;
           float scaleY = 7.5 + lf * 5.0;
@@ -576,6 +582,7 @@ const SKY_FRAG = `
 
         float snowAcc = 0.0;
         for (int layer = 0; layer < 3; layer++) {
+          if (uMobile > 0.5 && layer == 2) break;
           float lf = float(layer);
           float gridScale = 26.0 - lf * 7.5;
           float fallSpeed = 0.85 + lf * 0.52;
@@ -739,12 +746,15 @@ export function SkyStudioStage({
       );
       camera.position.set(0, 0.06, 4.55);
 
+      const isTouchOrSmall =
+        window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+
       renderer = new THREE.WebGLRenderer({
-        antialias: true,
+        antialias: !isTouchOrSmall,
         alpha: true,
         powerPreference: "high-performance",
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25));
+      renderer.setPixelRatio(isTouchOrSmall ? 1 : Math.min(window.devicePixelRatio, 1.25));
       renderer.setSize(container.clientWidth, container.clientHeight);
       renderer.autoClear = false;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -801,6 +811,7 @@ export function SkyStudioStage({
         uWorldTex: { value: dummyTex as THREE.Texture },
         uTexReady: { value: 0 },
         uHoliday: { value: holidayRef.current ? 1 : 0 },
+        uMobile: { value: isTouchOrSmall ? 1 : 0 },
       };
       const bgMat = new THREE.ShaderMaterial({
         vertexShader: SKY_VERT,
@@ -869,9 +880,18 @@ export function SkyStudioStage({
       };
       measureSections();
 
-      const ro = new ResizeObserver(() => measureSections());
+      let measureRaf = 0;
+      const scheduleMeasure = () => {
+        if (measureRaf) return;
+        measureRaf = requestAnimationFrame(() => {
+          measureRaf = 0;
+          measureSections();
+        });
+      };
+
+      const ro = new ResizeObserver(scheduleMeasure);
       ro.observe(document.body);
-      window.addEventListener("resize", measureSections, { passive: true });
+      window.addEventListener("resize", scheduleMeasure, { passive: true });
 
       const mouse = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5, lastDistTime: 0, lastActiveTime: 0 };
       let trailIdx = 0;
@@ -1096,9 +1116,6 @@ export function SkyStudioStage({
 
         const isHoliday = holidayRef.current;
         skyUniforms.uHoliday.value = damp(skyUniforms.uHoliday.value, isHoliday ? 1.0 : 0.0, 4.0, dt);
-        if (isHoliday) {
-          animateHolidayTree(holidayTree, t);
-        }
 
         let shadowScale = 1.0;
 
@@ -1541,6 +1558,10 @@ export function SkyStudioStage({
         camera.position.z = damp(camera.position.z, camZ, 8, dt);
         camera.rotation.x = damp(camera.rotation.x, camRotX, 8, dt);
 
+        if (isHoliday && holidayTree.group.visible) {
+          animateHolidayTree(holidayTree, t);
+        }
+
         if (showAvatar) {
           updateGLBAvatarPose(
             avatar,
@@ -1564,12 +1585,13 @@ export function SkyStudioStage({
       rafId = requestAnimationFrame(animate);
 
       return () => {
+        if (measureRaf) cancelAnimationFrame(measureRaf);
         window.clearTimeout(deferredPlateTimer);
         cancelAnimationFrame(rafId);
         ro.disconnect();
         window.removeEventListener("pointermove", onPointerMove);
         window.removeEventListener("resize", onResize);
-        window.removeEventListener("resize", measureSections);
+        window.removeEventListener("resize", scheduleMeasure);
         Object.values(loadedPlates).forEach((tex) => tex?.dispose());
         dummyTex.dispose();
         bgMat.dispose();

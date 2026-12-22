@@ -159,7 +159,7 @@ export function StudioNavbar({
             : "translate-y-0 opacity-100"
         }`}
       >
-        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-2xl border border-black/[0.08] bg-[#FAF8F4]/86 px-2.5 py-1.5 text-[#18181B] shadow-[0_8px_28px_rgba(15,23,42,0.09)] backdrop-blur-xl sm:gap-3 sm:px-4">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-2xl border border-black/[0.08] bg-[#FAF8F4]/96 px-2.5 py-1.5 text-[#18181B] shadow-[0_8px_28px_rgba(15,23,42,0.09)] sm:gap-3 sm:px-4 md:bg-[#FAF8F4]/86 md:backdrop-blur-xl">
           {holidayMode && (
             <div
               aria-hidden="true"

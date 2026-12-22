@@ -177,7 +177,7 @@ export function HeroWorldControls({
             playMicroClick(620);
             onChange({ ...config, hideHeroText: false });
           }}
-          className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-[#FAF8F4]/92 px-4 py-2 font-sans text-xs font-semibold text-[#18181B] shadow-lg backdrop-blur-md transition hover:bg-white"
+          className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-[#FAF8F4]/95 px-4 py-2 font-sans text-xs font-semibold text-[#18181B] shadow-lg transition hover:bg-white md:backdrop-blur-md"
         >
           <Eye className="h-3.5 w-3.5" />
           <span>Show UI</span>
@@ -247,7 +247,7 @@ export function HeroWorldControls({
           data-lenis-prevent
           onWheel={(e) => e.stopPropagation()}
           onTouchMove={(e) => e.stopPropagation()}
-          className="fixed bottom-3 left-3 right-3 z-[95] max-h-[78dvh] overflow-y-auto overscroll-contain rounded-2xl border border-black/12 bg-[#FAF8F4]/95 p-4 text-[#18181B] shadow-[0_24px_64px_rgba(15,23,42,0.22)] backdrop-blur-2xl sm:bottom-4 sm:left-8 sm:right-auto sm:w-[430px] sm:p-5"
+          className="fixed bottom-3 left-3 right-3 z-[95] max-h-[78dvh] overflow-y-auto overscroll-contain rounded-2xl border border-black/12 bg-[#FAF8F4] p-4 text-[#18181B] shadow-[0_24px_64px_rgba(15,23,42,0.22)] md:bg-[#FAF8F4]/95 md:backdrop-blur-2xl sm:bottom-4 sm:left-8 sm:right-auto sm:w-[430px] sm:p-5"
         >
           <div className="flex items-center justify-between border-b border-black/10 pb-3">
             <div>

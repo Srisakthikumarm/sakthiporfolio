@@ -24,9 +24,10 @@ export function PortfolioShell() {
   const [showFloatingAi, setShowFloatingAi] = useState(false);
   const lenisRef = useRef<Lenis | null>(null);
 
-  // Smooth scrolling via Lenis tightly synced with GSAP ScrollTrigger ticker
+  // Smooth scrolling via Lenis on desktop fine pointers only (native OS momentum scroll on mobile touch!)
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768) return;
     const lenis = new Lenis({
       lerp: 0.135,
       smoothWheel: true,
@@ -50,28 +51,36 @@ export function PortfolioShell() {
     };
   }, []);
 
-  // Show the floating Ask AI pill only after scrolling past the Hero card (where Ask AI / Hire lives)
+  // Show the floating Ask AI pill only after scrolling past the Hero card (cached threshold, zero layout thrash)
   useEffect(() => {
-    const updateVisibility = () => {
+    let heroSpan = 1;
+    let heroTop = 0;
+    const measureHero = () => {
       const hero = document.getElementById("hero");
       const vh = Math.max(window.innerHeight, 1);
-      if (!hero) {
-        setShowFloatingAi(window.scrollY > vh * 0.8);
-        return;
+      if (hero) {
+        heroTop = hero.offsetTop;
+        heroSpan = Math.max(hero.offsetHeight - vh, 1);
+      } else {
+        heroTop = 0;
+        heroSpan = vh * 0.8;
       }
-      const r = hero.getBoundingClientRect();
-      const total = Math.max(r.height - vh, 1);
-      const p = Math.max(0, Math.min(1, -r.top / total));
-      // Hero copy card fades completely around p = 0.51
-      setShowFloatingAi(p >= 0.52);
+    };
+    const updateVisibility = () => {
+      const p = Math.max(0, Math.min(1, (window.scrollY - heroTop) / heroSpan));
+      setShowFloatingAi((prev) => {
+        const next = p >= 0.52;
+        return prev === next ? prev : next;
+      });
     };
 
+    measureHero();
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
-    window.addEventListener("resize", updateVisibility, { passive: true });
+    window.addEventListener("resize", measureHero, { passive: true });
     return () => {
       window.removeEventListener("scroll", updateVisibility);
-      window.removeEventListener("resize", updateVisibility);
+      window.removeEventListener("resize", measureHero);
     };
   }, []);
 

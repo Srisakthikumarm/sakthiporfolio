@@ -61,17 +61,29 @@ export function SakthiPoseCanvas({
       const camera = new THREE.PerspectiveCamera(38, aspect, 0.1, 50);
       camera.position.set(0, cameraY, effectiveCamZ);
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-      renderer.setSize(host.clientWidth, host.clientHeight);
+      const isTouchOrSmall =
+        window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+
+      renderer = new THREE.WebGLRenderer({
+        antialias: !isTouchOrSmall,
+        alpha: true,
+        powerPreference: "high-performance",
+      });
+      renderer.setPixelRatio(isTouchOrSmall ? 1 : Math.min(window.devicePixelRatio, 1.35));
+      renderer.setSize(host.clientWidth, host.clientHeight, false);
+      renderer.domElement.style.display = "block";
+      renderer.domElement.style.width = "100%";
+      renderer.domElement.style.height = "100%";
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
       host.innerHTML = "";
       host.appendChild(renderer.domElement);
 
-      const disposeEnv = attachStudioEnvironment(renderer, scene, 0.74);
-      scene.add(new THREE.HemisphereLight(0xf3f7ff, 0x45433c, 1.35));
-      const key = new THREE.DirectionalLight(0xfffaf2, 2.25);
+      const disposeEnv = isTouchOrSmall
+        ? () => {}
+        : attachStudioEnvironment(renderer, scene, 0.74);
+      scene.add(new THREE.HemisphereLight(0xf3f7ff, 0x45433c, isTouchOrSmall ? 1.65 : 1.35));
+      const key = new THREE.DirectionalLight(0xfffaf2, isTouchOrSmall ? 2.45 : 2.25);
       key.position.set(3.5, 5.5, 4.5);
       scene.add(key);
       const fill = new THREE.DirectionalLight(0xc7dcf7, 1.0);
@@ -130,16 +142,32 @@ export function SakthiPoseCanvas({
         if (!host || !renderer) return;
         const w = host.clientWidth;
         const h = Math.max(host.clientHeight, 1);
+        if (w < 4 || h < 4) return;
         camera.aspect = w / h;
         camera.position.z = w < 430 ? cameraZ * 1.14 : cameraZ;
         camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
+        renderer.setSize(w, h, false);
       };
+      const ro = new ResizeObserver(onResize);
+      ro.observe(host);
       window.addEventListener("resize", onResize);
+
+      let inView = true;
+      const io = new IntersectionObserver(
+        (entries) => {
+          inView = Boolean(entries[0]?.isIntersecting);
+        },
+        { rootMargin: "160px 0px" }
+      );
+      io.observe(host);
 
       let last = performance.now();
       const tick = (now: number) => {
         raf = requestAnimationFrame(tick);
+        if (!inView) {
+          last = now;
+          return;
+        }
         const dt = Math.min((now - last) * 0.001, 0.05);
         last = now;
         const curPose = poseRef.current;
@@ -187,6 +215,8 @@ export function SakthiPoseCanvas({
       raf = requestAnimationFrame(tick);
 
       return () => {
+        io.disconnect();
+        ro.disconnect();
         cancelAnimationFrame(raf);
         window.removeEventListener("pointermove", onMove);
         window.removeEventListener("resize", onResize);

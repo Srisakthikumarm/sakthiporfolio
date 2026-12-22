@@ -33,7 +33,7 @@ export function CertificationArcShowcase({
   const [viewportW, setViewportW] = useState(1280);
   const [lightboxCert, setLightboxCert] = useState<CertificationItem | null>(null);
   const wheelAccumRef = useRef(0);
-  const dragStartRef = useRef<{ x: number; idx: number } | null>(null);
+  const dragStartRef = useRef<{ x: number; y: number; idx: number; locked: "h" | "v" | null } | null>(null);
 
   const count = Math.max(items.length, 1);
 
@@ -121,7 +121,7 @@ export function CertificationArcShowcase({
     theme === "sky" ? "opacity-75" : "text-[#8D8A84]";
   const stageShellClass =
     theme === "sky"
-      ? glassCardClass ?? "border-white/20 bg-black/25 backdrop-blur-xl"
+      ? glassCardClass ?? "border-white/20 bg-black/45 md:backdrop-blur-xl"
       : "border-black/10 bg-[#FAF8F4]";
 
   return (
@@ -129,15 +129,20 @@ export function CertificationArcShowcase({
       <div
         ref={stageRef}
         onPointerDown={(e) => {
-          dragStartRef.current = { x: e.clientX, idx: targetIdxRef.current };
+          dragStartRef.current = { x: e.clientX, y: e.clientY, idx: targetIdxRef.current, locked: null };
         }}
         onPointerMove={(e) => {
           if (!dragStartRef.current) return;
           const dx = e.clientX - dragStartRef.current.x;
+          const dy = e.clientY - dragStartRef.current.y;
+          if (!dragStartRef.current.locked && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+            dragStartRef.current.locked = Math.abs(dy) > Math.abs(dx) ? "v" : "h";
+          }
+          if (dragStartRef.current.locked !== "h") return;
           if (Math.abs(dx) > 48) {
             const shift = dx < 0 ? 1 : -1;
             const next = dragStartRef.current.idx + shift;
-            dragStartRef.current = { x: e.clientX, idx: next };
+            dragStartRef.current = { x: e.clientX, y: e.clientY, idx: next, locked: "h" };
             playMicroClick(shift > 0 ? 680 : 580);
             goTo(next);
           }
@@ -148,7 +153,7 @@ export function CertificationArcShowcase({
         onPointerLeave={() => {
           dragStartRef.current = null;
         }}
-        className={`relative overflow-hidden rounded-[1.8rem] border p-4 select-none sm:rounded-[2.2rem] sm:p-6 ${stageShellClass}`}
+        className={`relative touch-pan-y overflow-hidden rounded-[1.8rem] border p-4 select-none sm:rounded-[2.2rem] sm:p-6 ${stageShellClass}`}
       >
         {/* Top Interactive Control Header */}
         <div className="relative z-30 flex flex-wrap items-center justify-between gap-2">

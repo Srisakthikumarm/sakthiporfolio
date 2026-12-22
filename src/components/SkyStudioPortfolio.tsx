@@ -207,8 +207,9 @@ export function SkyStudioPortfolio({
         const r = workSecRef.current.getBoundingClientRect();
         const total = Math.max(r.height - vh, 1);
         const wp = Math.max(0, Math.min(1, -r.top / total));
-        const quantized = Math.round(wp * 180) / 180;
-        if (Math.abs(quantized - lastBucket) > 0.008) {
+        const steps = window.innerWidth < 768 ? 48 : 180;
+        const quantized = Math.round(wp * steps) / steps;
+        if (Math.abs(quantized - lastBucket) > 0.012) {
           lastBucket = quantized;
           setScrollOrbitAngle(quantized * Math.PI * 2);
         }
@@ -222,9 +223,13 @@ export function SkyStudioPortfolio({
         laptopHeadRef.current.style.opacity = `${fadeOut}`;
         laptopHeadRef.current.style.transform = `translate3d(0, ${-lp * 60}px, 0)`;
 
-        // Reveal #experience ONLY after 3D laptop screen fills viewport completely & bezel is gone (0.82 -> 0.96)
+        // Reveal #experience cleanly once 3D laptop zooms full-bleed OR when #experience is scrolled into upper viewport
         if (expSecRef.current) {
-          const rev = Math.max(0, Math.min(1, (lp - 0.82) / 0.14));
+          const expTop = expSecRef.current.getBoundingClientRect().top;
+          const rev = Math.max(
+            Math.max(0, Math.min(1, (lp - 0.72) / 0.16)),
+            expTop <= vh * 0.45 ? 1 : 0
+          );
           expSecRef.current.style.opacity = `${rev}`;
           expSecRef.current.style.pointerEvents = rev > 0.35 ? "auto" : "none";
           expSecRef.current.style.transform =
@@ -240,9 +245,13 @@ export function SkyStudioPortfolio({
         craftHeadRef.current.style.opacity = `${fadeOut}`;
         craftHeadRef.current.style.transform = `translate3d(0, ${-wp * 45}px, 0)`;
 
-        // Reveal #process ONLY after 3D whiteboard zooms full-bleed square & exits (0.82 -> 0.96)
+        // Reveal #process cleanly once 3D whiteboard zooms full-bleed OR when #process is scrolled into upper viewport
         if (procSecRef.current) {
-          const rev = Math.max(0, Math.min(1, (wp - 0.82) / 0.14));
+          const procTop = procSecRef.current.getBoundingClientRect().top;
+          const rev = Math.max(
+            Math.max(0, Math.min(1, (wp - 0.72) / 0.16)),
+            procTop <= vh * 0.45 ? 1 : 0
+          );
           procSecRef.current.style.opacity = `${rev}`;
           procSecRef.current.style.pointerEvents = rev > 0.35 ? "auto" : "none";
           procSecRef.current.style.transform =
@@ -273,18 +282,18 @@ export function SkyStudioPortfolio({
     ? "text-[#18181B]"
     : "text-[#FFFAF3] [text-shadow:0_2px_14px_rgba(12,15,24,0.68)]";
   const skyGlassCard = isWarmDayOrSunset
-    ? "border-black/10 bg-[#FAF8F4]/90 text-[#18181B] shadow-[0_12px_32px_rgba(15,23,42,0.10)] backdrop-blur-xl"
-    : "border-white/14 bg-[#16181C]/88 text-[#F4F1EA] shadow-[0_14px_38px_rgba(0,0,0,0.42)] backdrop-blur-xl";
+    ? "border-black/10 bg-[#FAF8F4]/95 text-[#18181B] shadow-[0_12px_32px_rgba(15,23,42,0.10)] md:bg-[#FAF8F4]/90 md:backdrop-blur-xl"
+    : "border-white/14 bg-[#16181C]/94 text-[#F4F1EA] shadow-[0_14px_38px_rgba(0,0,0,0.42)] md:bg-[#16181C]/88 md:backdrop-blur-xl";
   const skyPillBtn = isWarmDayOrSunset
-    ? "border-black/12 bg-[#FAF8F4]/90 text-[#18181B] backdrop-blur-md hover:bg-[#18181B] hover:text-[#FAF8F4]"
-    : "border-white/18 bg-[#16181C]/84 text-[#F4F1EA] backdrop-blur-md hover:bg-[#DDE4C3] hover:text-[#18181B]";
+    ? "border-black/12 bg-[#FAF8F4]/95 text-[#18181B] md:bg-[#FAF8F4]/90 md:backdrop-blur-md hover:bg-[#18181B] hover:text-[#FAF8F4]"
+    : "border-white/18 bg-[#16181C]/92 text-[#F4F1EA] md:bg-[#16181C]/84 md:backdrop-blur-md hover:bg-[#DDE4C3] hover:text-[#18181B]";
 
   const currentStory = IMPACT_STORIES[storyIdx];
   const currentProcess =
     PROCESS_STEPS.find((s) => s.id === activeProcess) ?? PROCESS_STEPS[0];
 
   return (
-    <div className="relative min-h-screen selection:bg-[#DDE4C3] selection:text-[#0F0F0F]">
+    <div className="relative min-h-screen w-full overflow-x-clip selection:bg-[#DDE4C3] selection:text-[#0F0F0F]">
       {/* Rotating 3D Head Studio Preloader */}
       {!preloadDone && (
         <HeadPreloader avatarReady={avatarReady} onDone={() => setPreloadDone(true)} />
@@ -336,7 +345,7 @@ export function SkyStudioPortfolio({
       <section
         id="hero"
         ref={heroSecRef}
-        className={`relative z-10 h-[235vh] ${heroInk}`}
+        className={`relative z-10 h-[155vh] lg:h-[235vh] ${heroInk}`}
       >
         <div className="sticky top-0 flex h-[100dvh] flex-col justify-between overflow-hidden px-4 pt-18 pb-4 sm:px-10 sm:pt-20 sm:pb-8">
           {/* Subtle atmospheric bottom gradient so unboxed reference copy stays crisp across all worlds/skies */}
@@ -401,7 +410,7 @@ export function SkyStudioPortfolio({
                         </div>
                         <span
                           ref={skyClockRef}
-                          className="shrink-0 rounded-full border border-white/25 bg-black/35 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#CEE49F] backdrop-blur-md"
+                          className="shrink-0 rounded-full border border-white/25 bg-black/60 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#CEE49F] md:bg-black/35 md:backdrop-blur-md"
                         >
                           10:30
                         </span>
@@ -478,7 +487,7 @@ export function SkyStudioPortfolio({
                 }`}
               >
                 <div className="max-w-sm text-left text-[#FFFAF3] sm:text-right">
-                  <div className="mb-2 rounded-xl border border-white/15 bg-black/35 px-3 py-2 backdrop-blur-md sm:mb-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+                  <div className="mb-2 rounded-xl border border-white/15 bg-black/65 px-3 py-2 sm:mb-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
                     <span className="mb-0.5 block font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#CEE49F] sm:hidden">
                       About Me
                     </span>
@@ -503,7 +512,7 @@ export function SkyStudioPortfolio({
                           playMicroClick();
                           onOpenAssistant();
                         }}
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-[#18181B]/80 px-3.5 py-2 font-sans text-xs font-semibold text-[#FFFAF3] shadow-lg backdrop-blur-md transition hover:bg-[#18181B] sm:w-auto sm:px-4"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/25 bg-[#18181B]/92 px-3.5 py-2 font-sans text-xs font-semibold text-[#FFFAF3] shadow-lg transition hover:bg-[#18181B] sm:w-auto sm:px-4 md:bg-[#18181B]/80 md:backdrop-blur-md"
                       >
                         <MessageSquare className="h-3.5 w-3.5 text-[#CEE49F]" />
                         <span>Ask AI / Hire</span>
@@ -522,7 +531,7 @@ export function SkyStudioPortfolio({
       ===================================================================== */}
       <section
         id="why-custom"
-        className="relative z-10 h-[195vh] text-[#171717]"
+        className="relative z-10 h-[135vh] text-[#171717] lg:h-[195vh]"
       >
         <div className="sticky top-0 flex h-[100dvh] items-end px-4 pt-16 pb-4 lg:items-center lg:px-10 lg:py-20">
           <div className="mx-auto grid w-full max-w-7xl items-center gap-3 lg:grid-cols-12 lg:gap-10">
@@ -530,7 +539,7 @@ export function SkyStudioPortfolio({
           <div className="pointer-events-none h-[31dvh] lg:col-span-6 lg:block lg:h-auto lg:min-h-[420px]" />
 
           {/* Clean Frosted Mobile -> Unboxed Desktop White Editorial Proof */}
-          <div className="space-y-3 rounded-3xl border border-black/10 bg-white/88 p-3.5 backdrop-blur-md sm:space-y-6 sm:p-5 lg:col-span-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          <div className="min-w-0 space-y-3 rounded-3xl border border-black/10 bg-white/95 p-3.5 sm:space-y-6 sm:p-5 lg:col-span-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
             <div>
               <h2 className="text-3xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
                 Get Understood.
@@ -620,7 +629,7 @@ export function SkyStudioPortfolio({
       ===================================================================== */}
       <section
         id="services-intro"
-        className="relative z-10 h-[195vh] text-[#171717]"
+        className="relative z-10 h-[130vh] text-[#171717] lg:h-[195vh]"
       >
         <div className="sticky top-0 flex h-[100dvh] flex-col justify-between px-4 pt-20 pb-6 sm:px-10 sm:pt-24 sm:pb-10">
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between">
@@ -670,7 +679,7 @@ export function SkyStudioPortfolio({
       <section
         id="work"
         ref={workSecRef}
-        className="relative z-10 h-[175vh] text-[#171717] lg:h-[210vh]"
+        className="relative z-10 h-[135vh] text-[#171717] lg:h-[210vh]"
       >
         <div className="sticky top-0 flex h-[100dvh] flex-col justify-between overflow-hidden px-4 pt-20 pb-6 sm:px-10 sm:pt-24 sm:pb-10">
           <div className="relative z-30 mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-3">
@@ -784,7 +793,7 @@ export function SkyStudioPortfolio({
       <section
         id="laptop-portal"
         ref={laptopSecRef}
-        className="relative z-10 h-[180vh] text-[#171717] lg:h-[235vh]"
+        className="relative z-10 h-[145vh] text-[#171717] lg:h-[235vh]"
       >
         <div className="sticky top-0 flex h-[100dvh] flex-col justify-between overflow-hidden px-5 pt-20 pb-8 text-center sm:px-10 sm:pt-24 sm:pb-10">
           <div ref={laptopHeadRef} className="relative z-10 mx-auto max-w-2xl will-change-[transform,opacity]">
@@ -836,7 +845,7 @@ export function SkyStudioPortfolio({
               <SpotlightCard
                 key={exp.id}
                 spotColor="rgba(206, 228, 159, 0.14)"
-                className="rounded-3xl border border-white/15 bg-black/45 p-7 backdrop-blur-xl"
+                className="rounded-3xl border border-white/15 bg-[#0C0F14]/92 p-7 md:bg-black/45 md:backdrop-blur-xl"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-full bg-[#CEE49F]/20 px-3 py-1 font-mono text-[11px] font-bold text-[#CEE49F]">
@@ -905,14 +914,14 @@ export function SkyStudioPortfolio({
       ===================================================================== */}
       <section
         id="skills-rock"
-        className={`relative z-10 h-[155vh] lg:h-[185vh] ${heroInk}`}
+        className={`relative z-10 h-[125vh] lg:h-[185vh] ${heroInk}`}
       >
         <div className="sticky top-0 flex h-[100dvh] items-end px-4 pt-16 pb-4 lg:items-center lg:px-10 lg:pt-24 lg:pb-12">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-3 lg:grid-cols-12 lg:gap-12">
           {/* Open upper mobile stage / left desktop column for 3D Sakthi climbing & kneeling cleanly on boulder */}
           <div className="pointer-events-none h-[30dvh] lg:col-span-5 lg:block lg:h-auto lg:min-h-[420px]" />
 
-          <div className="space-y-3 sm:space-y-8 lg:col-span-7 lg:pl-4">
+          <div className="min-w-0 space-y-3 sm:space-y-8 lg:col-span-7 lg:pl-4">
             <div>
               <div className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] opacity-65 sm:text-[11px]">
                 Design Systems · Code · Research
@@ -1001,11 +1010,11 @@ export function SkyStudioPortfolio({
       ===================================================================== */}
       <section
         id="education-certs"
-        className={`relative z-10 px-4 pt-10 pb-10 sm:px-10 sm:pt-24 sm:pb-20 lg:min-h-screen ${heroInk}`}
+        className={`relative z-10 overflow-hidden px-4 pt-10 pb-10 sm:px-10 sm:pt-24 sm:pb-20 lg:min-h-screen ${heroInk}`}
       >
         <div className="mx-auto grid w-full max-w-7xl items-start gap-4 lg:grid-cols-12 lg:gap-10">
           {/* Open borderless floating 3D Sakthi stage on mobile/tablet (no container card), desktop uses background WebGL stage */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 w-full lg:col-span-5">
             <div className="h-[225px] w-full sm:h-[270px] lg:hidden">
               <SakthiPoseCanvas
                 pose="educate"
@@ -1018,7 +1027,7 @@ export function SkyStudioPortfolio({
             <div className="hidden min-h-[440px] lg:block" />
           </div>
 
-          <div className="space-y-7 lg:col-span-7">
+          <div className="min-w-0 space-y-7 lg:col-span-7">
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] opacity-70">
                 <GraduationCap className="h-4 w-4" />
@@ -1085,7 +1094,7 @@ export function SkyStudioPortfolio({
         </div>
         <div className="mx-auto grid w-full max-w-7xl items-start gap-4 lg:grid-cols-12 lg:gap-10">
           {/* Open borderless floating 3D Sakthi stage on mobile/tablet (order-1 mobile -> order-2 right desktop) */}
-          <div className="order-1 lg:order-2 lg:col-span-5">
+          <div className="order-1 min-w-0 w-full lg:order-2 lg:col-span-5">
             <div className="h-[225px] w-full sm:h-[270px] lg:hidden">
               <SakthiPoseCanvas
                 pose={`dance_${danceStyle}` as AvatarPose}
@@ -1098,7 +1107,7 @@ export function SkyStudioPortfolio({
             <div className="hidden min-h-[440px] lg:block" />
           </div>
 
-          <div className="order-2 space-y-6 lg:order-1 lg:col-span-7">
+          <div className="order-2 min-w-0 space-y-6 lg:order-1 lg:col-span-7">
             <div>
               <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] opacity-70">
                 Ecosystem · Dance / Vibe Switcher · Live Work
@@ -1218,7 +1227,7 @@ export function SkyStudioPortfolio({
       <section
         id="craft"
         ref={craftSecRef}
-        className="relative z-10 h-[180vh] text-[#171717] lg:h-[235vh]"
+        className="relative z-10 h-[145vh] text-[#171717] lg:h-[235vh]"
       >
         <div
           ref={craftHeadRef}
@@ -1234,7 +1243,7 @@ export function SkyStudioPortfolio({
           </div>
 
           <div className="mx-auto w-full max-w-7xl">
-            <p className="max-w-xs rounded-2xl border border-black/10 bg-white/88 px-3.5 py-2.5 text-xs leading-snug text-[#171717]/85 backdrop-blur-md lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:text-sm lg:leading-relaxed lg:text-[#171717]/80 lg:backdrop-blur-none">
+            <p className="max-w-xs rounded-2xl border border-black/10 bg-white/95 px-3.5 py-2.5 text-xs leading-snug text-[#171717]/85 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:text-sm lg:leading-relaxed lg:text-[#171717]/80">
               I map user flows and architecture by hand on the studio whiteboard first, validate mental models with real people, then build WCAG AA Figma systems and ship production code.
             </p>
           </div>
@@ -1267,7 +1276,7 @@ export function SkyStudioPortfolio({
 
           <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
             {/* Interactive Multi-Stage Connected Flowchart Diagram */}
-            <div className="rounded-3xl border-2 border-[#171717]/15 bg-[#FAF8F4] p-6 shadow-sm lg:col-span-7">
+            <div className="min-w-0 overflow-hidden rounded-3xl border-2 border-[#171717]/15 bg-[#FAF8F4] p-4 shadow-sm sm:p-6 lg:col-span-7">
               <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-widest text-[#8D8A84]">
                 <span>LIVE SYSTEM BLUEPRINT · CLICK ANY NODE</span>
                 <span className="text-[#171717]">{currentProcess.title.toUpperCase()}</span>
@@ -1385,7 +1394,7 @@ export function SkyStudioPortfolio({
               </svg>
             </div>
 
-            <div className="space-y-6 lg:col-span-5">
+            <div className="min-w-0 space-y-6 lg:col-span-5">
               <div className="flex flex-wrap gap-2">
                 {PROCESS_STEPS.map((st) => (
                   <button
@@ -1432,10 +1441,10 @@ export function SkyStudioPortfolio({
       {/* =====================================================================
           ACT 12: HELLO PREAMBLE + SKY-FRAMED MATTE-BLACK FOOTER
       ===================================================================== */}
-      <footer id="contact" className="relative z-10 px-3.5 pt-10 pb-8 sm:px-10 sm:pt-20 sm:pb-10">
+      <footer id="contact" className="relative z-10 overflow-hidden px-3.5 pt-10 pb-8 sm:px-10 sm:pt-20 sm:pb-10">
         {/* Friendly Waving Farewell Preamble Frame beside borderless 3D Sakthi */}
         <div className="mx-auto mb-8 grid max-w-7xl items-center gap-4 sm:mb-16 sm:gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 w-full lg:col-span-5">
             <div className="h-[215px] w-full sm:h-[255px] lg:hidden">
               <SakthiPoseCanvas
                 pose="farewell"
@@ -1447,7 +1456,7 @@ export function SkyStudioPortfolio({
             </div>
             <div className="hidden min-h-[260px] lg:block" />
           </div>
-          <div className={`space-y-2.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)] lg:col-span-7 ${heroInk}`}>
+          <div className={`min-w-0 space-y-2.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.18)] lg:col-span-7 ${heroInk}`}>
             <div className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] opacity-75 sm:text-[11px]">
               THANKS FOR STOPPING BY
             </div>
