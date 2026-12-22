@@ -36,18 +36,18 @@ export function HeadPreloader({
       const elapsed = (performance.now() - start) / 1000;
       const headReady = headLoadedRef.current;
 
-      // Wait near 78% until the 3D head mesh is mounted; never dismiss over empty rings unless > 4.2s fallback
+      // Wait near 76% until the 3D head mesh is mounted; sweep cleanly up to 100% once head is visible
       let targetCap: number;
-      if (!headReady && elapsed < 4.2) {
-        targetCap = Math.min(78, Math.round((elapsed / 0.9) * 78));
-      } else if ((avatarReady && elapsed > 0.95) || (headReady && elapsed > 1.35) || elapsed > 4.2) {
+      if (!headReady && elapsed < 4.5) {
+        targetCap = Math.min(76, Math.round((elapsed / 1.0) * 76));
+      } else if ((headReady && elapsed > 1.35 && (avatarReady || elapsed > 1.65)) || elapsed > 4.5) {
         targetCap = 100;
       } else {
-        targetCap = Math.min(96, Math.round((elapsed / 1.25) * 96));
+        targetCap = Math.min(96, Math.round((elapsed / 1.35) * 96));
       }
 
       setPct((prev) => {
-        const step = targetCap === 100 ? 10 : headReady ? 7 : 5;
+        const step = targetCap === 100 ? 4 : headReady ? 4 : 3;
         const next = prev >= targetCap ? prev : Math.min(targetCap, prev + step);
         pctRef.current = next;
         return next;

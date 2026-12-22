@@ -41,9 +41,12 @@ export function SubpageWrapper({
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lenis = reduce
-      ? null
-      : new Lenis({ lerp: 0.08, smoothWheel: true, wheelMultiplier: 0.95 });
+    const isTouchOrSmall =
+      window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+    const lenis =
+      reduce || isTouchOrSmall
+        ? null
+        : new Lenis({ lerp: 0.135, smoothWheel: true, wheelMultiplier: 1.18 });
     lenisRef.current = lenis;
     const onScroll = () => ScrollTrigger.update();
     lenis?.on("scroll", onScroll);
@@ -119,7 +122,7 @@ export function SubpageWrapper({
       {/* Unified World Atmosphere Backdrop across all subpages matching Hero coastal sky */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-[0.16] blur-2xl scale-105"
+        className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-[0.14] md:opacity-[0.16] md:blur-2xl scale-105"
         style={{ backgroundImage: "url('/worlds/vista_alpine_sea.jpg')" }}
       />
       <div className="pointer-events-none fixed inset-0 z-[1] col-lines" />
@@ -132,7 +135,7 @@ export function SubpageWrapper({
         onOpenAssistant={() => setAssistantOpen(true)}
       />
 
-      <main ref={mainRef} className="relative z-10 pt-18 sm:pt-24">
+      <main ref={mainRef} className="relative z-10 pt-20 sm:pt-24">
         {children({
           onSelectProject: setSelectedProject,
           onOpenResume: () => setResumeOpen(true),
@@ -156,8 +159,8 @@ export function SubpageWrapper({
               </span>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-8 font-mono text-xs sm:grid-cols-4">
-            <div>
+          <div className="grid grid-cols-2 gap-6 font-mono text-xs sm:grid-cols-4 sm:gap-8">
+            <div className="min-w-0">
               <div className="text-[10px] uppercase tracking-widest text-white/45">PAGES</div>
               <div className="mt-2.5 flex flex-col gap-1.5 text-white/80">
                 <Link href="/" className="hover:text-[#CEE49F]">Home</Link>
@@ -166,7 +169,7 @@ export function SubpageWrapper({
                 <Link href="/education" className="hover:text-[#CEE49F]">Education &amp; Certs</Link>
               </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-[10px] uppercase tracking-widest text-white/45">EXPLORE</div>
               <div className="mt-2.5 flex flex-col gap-1.5 text-white/80">
                 <Link href="/about" className="hover:text-[#CEE49F]">About &amp; Desk</Link>
@@ -174,14 +177,17 @@ export function SubpageWrapper({
                 <Link href="/contact" className="hover:text-[#CEE49F]">Contact</Link>
               </div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-[10px] uppercase tracking-widest text-white/45">LOCAL TIME</div>
               <LiveClock className="mt-2.5 block text-white" prefix="" />
               <div className="mt-1 text-[10px] text-white/45">{PROFILE.gmtLabel} · Bengaluru</div>
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-[10px] uppercase tracking-widest text-white/45">CONTACT</div>
-              <a href={`mailto:${PROFILE.email}`} className="mt-2.5 block text-[#CEE49F] underline">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="mt-2.5 block break-all text-[11px] text-[#CEE49F] underline sm:text-xs"
+              >
                 {PROFILE.email}
               </a>
               <div className="mt-1 text-[10px] text-white/55">{PROFILE.phone}</div>

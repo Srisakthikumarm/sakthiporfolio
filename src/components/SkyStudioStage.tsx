@@ -1130,10 +1130,10 @@ export function SkyStudioStage({
               // Small companion scale in bottom-right corner seated cleanly unclipped facing outward at mountains & sky!
               pose = "hero_sit";
               targetFacingY = Math.PI * 0.84;
-              const cx = isMobile ? 0.44 : 1.56 * mobileScale;
+              const cx = isMobile ? 0.22 : 1.56 * mobileScale;
               const cy = isMobile ? -0.14 : -0.74;
               craftIsland.visible = true;
-              craftIsland.scale.setScalar(isMobile ? 0.54 : 0.74 * mobileScale);
+              craftIsland.scale.setScalar(isMobile ? 0.44 : 0.74 * mobileScale);
               craftIsland.position.set(cx, cy + bob, 0.22);
               craftIsland.rotation.y = Math.PI * 0.78;
 
@@ -1141,7 +1141,7 @@ export function SkyStudioStage({
               targetX = cx;
               targetY = cy + bob;
               targetZ = 0.22;
-              targetScale = isMobile ? 0.56 : 0.76 * mobileScale;
+              targetScale = isMobile ? 0.48 : 0.76 * mobileScale;
             } else {
               const cycleSlot = Math.floor(t / 4.2) % 2;
               pose = cursorActive ? "perched" : cycleSlot === 0 ? "hero_calm" : "hero_sit";
@@ -1223,36 +1223,36 @@ export function SkyStudioStage({
             targetWhite = smoothstep(0.60, 0.86, sub);
             targetWorldBlend = 1.0 - smoothstep(0.25, 0.65, sub);
 
-            // In stacked <1024px viewports, place Desk + Sakthi cleanly in upper clear sky/stage (+0.52) above bottom cards!
-            const deskScaleMob = isMobile ? 0.52 : mobileScale;
-            const deskEndTarget = isStacked ? 0.18 : -1.46 * mobileScale;
+            // In stacked <1024px viewports, place Desk + Sakthi cleanly in upper clear sky/stage (+0.64) above bottom cards!
+            const deskScaleMob = isMobile ? 0.48 : mobileScale;
+            const deskEndTarget = isStacked ? 0.22 : -1.46 * mobileScale;
             const deskX = lerp(-0.95 * mobileScale, deskEndTarget, smoothstep(0, 0.45, sub));
-            const deskY = isStacked ? 0.54 : -0.22;
-            const dScale = isStacked ? deskScaleMob * 1.04 : 1.06 * mobileScale;
+            const deskY = isStacked ? 0.64 : -0.22;
+            const dScale = isStacked ? deskScaleMob * 1.02 : 1.06 * mobileScale;
             studioDesk.visible = true;
             studioDesk.scale.setScalar(dScale);
             studioDesk.position.set(deskX, deskY, -0.15);
 
-            targetX = deskX - 0.65 * (isStacked ? deskScaleMob : mobileScale);
-            targetY = deskY - 0.48 * (isStacked ? deskScaleMob : mobileScale);
+            targetX = deskX - 0.62 * (isStacked ? deskScaleMob : mobileScale);
+            targetY = deskY - 0.46 * (isStacked ? deskScaleMob : mobileScale);
             targetZ = -0.065;
-            targetScale = isStacked ? deskScaleMob * 1.18 : 1.24 * mobileScale;
+            targetScale = isStacked ? deskScaleMob * 1.12 : 1.24 * mobileScale;
           }
         } else if (idx === 1) {
           targetWhite = 1.0;
           targetPeel = 0;
           smoothPeel = 0;
-          const deskScaleMob = isMobile ? 0.52 : mobileScale;
-          const deskRestX = isStacked ? 0.18 : -1.46 * mobileScale;
-          const deskY = isStacked ? 0.54 : -0.22;
-          const dScale = isStacked ? deskScaleMob * 1.04 : 1.06 * mobileScale;
+          const deskScaleMob = isMobile ? 0.48 : mobileScale;
+          const deskRestX = isStacked ? 0.22 : -1.46 * mobileScale;
+          const deskY = isStacked ? 0.64 : -0.22;
+          const dScale = isStacked ? deskScaleMob * 1.02 : 1.06 * mobileScale;
 
           if (isHoliday && prog < 0.88) {
             heroRightGifts.visible = true;
-            heroRightGifts.scale.setScalar(isStacked ? 0.42 : 0.66 * mobileScale);
+            heroRightGifts.scale.setScalar(isStacked ? 0.38 : 0.66 * mobileScale);
             heroRightGifts.position.set(
-              isStacked ? 0.54 : -0.32 * mobileScale,
-              isStacked ? deskY - 0.48 * deskScaleMob : -1.08,
+              isStacked ? 0.56 : -0.32 * mobileScale,
+              isStacked ? deskY - 0.46 * deskScaleMob : -1.08,
               0.24
             );
           }
@@ -1262,10 +1262,10 @@ export function SkyStudioStage({
             studioDesk.visible = true;
             studioDesk.scale.setScalar(dScale);
             studioDesk.position.set(deskRestX, deskY, -0.15);
-            targetX = deskRestX - 0.65 * (isStacked ? deskScaleMob : mobileScale);
-            targetY = deskY - 0.48 * (isStacked ? deskScaleMob : mobileScale);
+            targetX = deskRestX - 0.62 * (isStacked ? deskScaleMob : mobileScale);
+            targetY = deskY - 0.46 * (isStacked ? deskScaleMob : mobileScale);
             targetZ = -0.065;
-            targetScale = isStacked ? deskScaleMob * 1.18 : 1.24 * mobileScale;
+            targetScale = isStacked ? deskScaleMob * 1.12 : 1.24 * mobileScale;
           } else if (prog < 0.48) {
             const sub = (prog - 0.30) / 0.18;
             pose = "standup";
@@ -1276,17 +1276,17 @@ export function SkyStudioStage({
             studioDesk.position.set(deskX, deskY, -0.15);
 
             targetX = lerp(
-              deskRestX - 0.65 * (isStacked ? deskScaleMob : mobileScale),
+              deskRestX - 0.62 * (isStacked ? deskScaleMob : mobileScale),
               isStacked ? -0.1 : -1.18 * mobileScale,
               smoothstep(0, 1, sub)
             );
             targetY = lerp(
-              deskY - 0.48 * (isStacked ? deskScaleMob : mobileScale),
+              deskY - 0.46 * (isStacked ? deskScaleMob : mobileScale),
               isStacked ? 0.18 : -1.08,
               smoothstep(0, 1, sub)
             );
             targetZ = lerp(-0.065, 0.22, smoothstep(0, 1, sub));
-            targetScale = isStacked ? deskScaleMob * 1.18 : 1.26 * mobileScale;
+            targetScale = isStacked ? deskScaleMob * 1.12 : 1.26 * mobileScale;
           } else {
             const jsub = (prog - 0.48) / 0.52;
             pose = "leap";
@@ -1302,9 +1302,9 @@ export function SkyStudioStage({
           if (prog < 0.48) {
             pose = "present";
             targetX = 0;
-            targetY = -1.08;
+            targetY = isMobile ? -0.96 : -1.08;
             targetZ = 0.30;
-            targetScale = 1.26 * mobileScale;
+            targetScale = (isMobile ? 1.06 : 1.26) * mobileScale;
           } else {
             const jsub = (prog - 0.48) / 0.52;
             pose = "leap";
@@ -1339,7 +1339,7 @@ export function SkyStudioStage({
           const lapScale = isMobile ? 0.90 : 1.24 * mobileScale;
           const restLapY = isStacked ? -0.18 : -0.52;
           const lapY = lerp(isStacked ? -1.05 : -1.55, restLapY, smoothstep(0.0, 0.14, prog));
-          laptop.group.visible = prog < 0.79;
+          laptop.group.visible = prog < 0.77;
           laptop.group.scale.setScalar(lapScale);
           laptop.group.position.set(0, lapY, 0);
           laptop.group.rotation.y = 0;
@@ -1382,15 +1382,15 @@ export function SkyStudioStage({
           }
         } else if (idx === 6) {
           const bob = Math.sin(t * 1.15) * 0.016;
-          // On stacked <1024px viewports, elevate boulder + Sakthi cleanly into upper clear band (+0.26) above Skills card!
-          const restRockY = isStacked ? 0.24 : -0.78;
+          // On stacked <1024px viewports, elevate boulder + Sakthi cleanly into upper clear band (+0.36) above Skills card!
+          const restRockY = isStacked ? 0.36 : -0.78;
           const rockEnterY = lerp(-2.6, restRockY, smoothstep(0.0, 0.15, prog));
           const exitX = lerp(isStacked ? 0.0 : -1.42 * mobileScale, -5.6 * mobileScale, smoothstep(0.76, 1.0, prog));
 
           targetDark = 0.0;
           targetWhite = 0.0;
           rockSeat.visible = prog < 0.96;
-          const rScale = isStacked ? (isMobile ? 0.52 : 0.72) : mobileScale;
+          const rScale = isStacked ? (isMobile ? 0.44 : 0.68) : mobileScale;
           rockSeat.scale.set(1.02 * rScale, 1.08 * rScale, 0.90 * rScale);
           rockSeat.position.set(exitX, rockEnterY + bob, -0.15);
 
@@ -1448,7 +1448,7 @@ export function SkyStudioStage({
           const restBoardY = isStacked ? 0.12 : -0.54;
           const boardX = lerp(restBoardX, 0, dive);
           const boardY = lerp(restBoardY, -0.36 * wbScale + 0.06, dive);
-          whiteboard.group.visible = prog < 0.79;
+          whiteboard.group.visible = prog < 0.77;
           whiteboard.group.scale.setScalar(wbScale);
           whiteboard.group.position.set(boardX, boardY, -0.1);
           whiteboard.setFlatAlignment(dive);

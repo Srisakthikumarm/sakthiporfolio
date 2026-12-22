@@ -374,7 +374,7 @@ export default function AboutPage() {
                     onPointerUp={onCardPointerUp}
                     style={{
                       transform: `translate3d(${base.x + dOff.x}px, ${base.y + dOff.y}px, 0) rotate(${base.rot}deg)`,
-                      touchAction: "none",
+                      touchAction: "pan-y",
                     }}
                     className={`cursor-grab select-none rounded-2xl p-6 shadow-md transition-shadow active:cursor-grabbing ${
                       item.color
@@ -490,7 +490,7 @@ export default function AboutPage() {
                     <p className="relative z-10 mt-3 text-sm leading-relaxed text-white/85">
                       {selectedHobby.detail}
                     </p>
-                    <div className="relative z-10 mt-5 flex items-center justify-between border-t border-white/15 pt-3 font-mono text-[10px] text-[#DDE4C3]">
+                    <div className="relative z-10 mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 font-mono text-[10px] text-[#DDE4C3]">
                       <span>{selectedHobby.spec}</span>
                       <span>{selectedHobby.footerLabel}</span>
                     </div>

@@ -77,8 +77,8 @@ export default function WorkPage() {
                 </div>
 
                 {/* Animation switcher menu inside Work stage */}
-                <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-black/15 bg-white/90 px-3 py-1.5 backdrop-blur">
-                  <span className="inline-flex items-center gap-1 px-1.5 font-mono text-[9px] font-bold uppercase tracking-widest text-[#8D8A84]">
+                <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-black/15 bg-white/95 px-2.5 py-1.5 sm:gap-1.5 sm:rounded-full sm:px-3 md:bg-white/90 md:backdrop-blur">
+                  <span className="inline-flex items-center gap-1 px-1 font-mono text-[9px] font-bold uppercase tracking-widest text-[#8D8A84]">
                     <Sparkles className="h-3 w-3 text-[#171717]" /> SAKTHI POSE:
                   </span>
                   {WORK_ANIMATIONS.map((anim) => (
@@ -88,7 +88,7 @@ export default function WorkPage() {
                         playMicroClick(680);
                         setWorkPose(anim.id);
                       }}
-                      className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-bold transition ${
+                      className={`rounded-full px-2 py-0.5 font-mono text-[9px] font-bold transition sm:px-2.5 sm:py-1 sm:text-[10px] ${
                         workPose === anim.id
                           ? "bg-[#171717] text-[#CEE49F]"
                           : "text-[#171717]/75 hover:bg-[#DDE4C3]"
@@ -174,10 +174,10 @@ export default function WorkPage() {
 
                 {/* Right Creative Column: Giant WORK display typography + Unclipped 3D Sakthi (shown FIRST on mobile!) */}
                 <div className="order-1 relative flex flex-col items-center justify-center lg:order-3 lg:col-span-4">
-                  <div className="pointer-events-none select-none text-center text-[52px] font-black leading-none tracking-tighter text-[#171717]/90 sm:text-[92px]">
+                  <div className="pointer-events-none select-none text-center text-[42px] font-black leading-none tracking-tighter text-[#171717]/85 sm:text-[92px]">
                     WORK
                   </div>
-                  <div className="-mt-3 w-full sm:-mt-6">
+                  <div className="mt-1 w-full sm:-mt-6">
                     <SakthiPoseCanvas
                       pose={workPose}
                       className="h-56 w-full sm:h-[410px]"

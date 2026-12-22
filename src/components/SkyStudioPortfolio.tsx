@@ -223,12 +223,12 @@ export function SkyStudioPortfolio({
         laptopHeadRef.current.style.opacity = `${fadeOut}`;
         laptopHeadRef.current.style.transform = `translate3d(0, ${-lp * 60}px, 0)`;
 
-        // Reveal #experience cleanly once 3D laptop zooms full-bleed OR when #experience is scrolled into upper viewport
+        // Reveal #experience strictly AFTER 3D laptop screen fills viewport & exits (0.81 -> 0.95) or once laptop-portal scrolls completely past
         if (expSecRef.current) {
           const expTop = expSecRef.current.getBoundingClientRect().top;
           const rev = Math.max(
-            Math.max(0, Math.min(1, (lp - 0.72) / 0.16)),
-            expTop <= vh * 0.45 ? 1 : 0
+            Math.max(0, Math.min(1, (lp - 0.81) / 0.14)),
+            expTop <= 2 ? 1 : 0
           );
           expSecRef.current.style.opacity = `${rev}`;
           expSecRef.current.style.pointerEvents = rev > 0.35 ? "auto" : "none";
@@ -245,12 +245,12 @@ export function SkyStudioPortfolio({
         craftHeadRef.current.style.opacity = `${fadeOut}`;
         craftHeadRef.current.style.transform = `translate3d(0, ${-wp * 45}px, 0)`;
 
-        // Reveal #process cleanly once 3D whiteboard zooms full-bleed OR when #process is scrolled into upper viewport
+        // Reveal #process strictly AFTER 3D whiteboard zooms full-bleed & exits (0.81 -> 0.95) or once craft scrolls past
         if (procSecRef.current) {
           const procTop = procSecRef.current.getBoundingClientRect().top;
           const rev = Math.max(
-            Math.max(0, Math.min(1, (wp - 0.72) / 0.16)),
-            procTop <= vh * 0.45 ? 1 : 0
+            Math.max(0, Math.min(1, (wp - 0.81) / 0.14)),
+            procTop <= 2 ? 1 : 0
           );
           procSecRef.current.style.opacity = `${rev}`;
           procSecRef.current.style.pointerEvents = rev > 0.35 ? "auto" : "none";
@@ -536,7 +536,7 @@ export function SkyStudioPortfolio({
         <div className="sticky top-0 flex h-[100dvh] items-end px-4 pt-16 pb-4 lg:items-center lg:px-10 lg:py-20">
           <div className="mx-auto grid w-full max-w-7xl items-center gap-3 lg:grid-cols-12 lg:gap-10">
           {/* Open upper mobile stage / left desktop column for 3/4 Studio Desk + Sakthi + Panda */}
-          <div className="pointer-events-none h-[31dvh] lg:col-span-6 lg:block lg:h-auto lg:min-h-[420px]" />
+          <div className="pointer-events-none h-[34dvh] lg:col-span-6 lg:block lg:h-auto lg:min-h-[420px]" />
 
           {/* Clean Frosted Mobile -> Unboxed Desktop White Editorial Proof */}
           <div className="min-w-0 space-y-3 rounded-3xl border border-black/10 bg-white/95 p-3.5 sm:space-y-6 sm:p-5 lg:col-span-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
@@ -598,7 +598,7 @@ export function SkyStudioPortfolio({
               </div>
             </div>
 
-            <div className="grid grid-cols-4 gap-2 border-t border-black/10 pt-3 sm:gap-4 sm:pt-6">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-black/10 pt-3 sm:grid-cols-4 sm:gap-4 sm:pt-6">
               {HERO_IMPACT_METRICS.map((m) => (
                 <div key={m.label}>
                   <div className="text-lg font-bold tracking-tight sm:text-2xl">
@@ -650,15 +650,15 @@ export function SkyStudioPortfolio({
             </div>
           </div>
 
-          {/* Giant Display Title cleanly spanning behind standing Sakthi */}
-          <div className="pointer-events-none my-auto py-4 text-center sm:py-6">
-            <h2 className="text-[44px] font-semibold leading-[0.9] tracking-[-0.045em] text-[#171717]/90 sm:text-8xl lg:text-[120px]">
+          {/* Giant Display Title positioned neatly above standing Sakthi on mobile, centered behind on desktop */}
+          <div className="pointer-events-none mt-3 mb-auto py-2 text-center sm:my-auto sm:py-6">
+            <h2 className="text-[40px] font-semibold leading-[0.9] tracking-[-0.045em] text-[#171717]/90 sm:text-8xl lg:text-[120px]">
               Product{" "}
               <span className="font-serif font-normal italic">Designer.</span>
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-3 font-mono text-[10px] font-bold tracking-widest text-[#171717]/75 sm:gap-4 sm:pt-4 sm:text-[11px]">
+          <div className="flex flex-col items-center gap-2 border-t border-black/10 pt-3 font-mono text-[10px] font-bold tracking-widest text-[#171717]/75 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-4 sm:pt-4 sm:text-[11px]">
             <span>UI/UX DESIGNER · BENGALURU</span>
             <Link
               href="/services"
@@ -709,10 +709,10 @@ export function SkyStudioPortfolio({
                 const isMobOrbit = viewportW < 640;
                 const radiusX = isMobOrbit ? Math.max(100, Math.min(viewportW * 0.29, 136)) : viewportW < 1024 ? 260 : 460;
                 const radiusZ = isMobOrbit ? 120 : 240;
-                const radiusY = isMobOrbit ? 52 : 76;
+                const radiusY = isMobOrbit ? 32 : 76;
                 const x = Number((Math.sin(theta) * radiusX).toFixed(1));
                 const z = Math.cos(theta) * radiusZ;
-                const y = Number((Math.cos(theta) * radiusY + 18).toFixed(1));
+                const y = Number((Math.cos(theta) * radiusY + (isMobOrbit ? 8 : 18)).toFixed(1));
                 const depthNorm = (z + radiusZ) / (2 * radiusZ); // 0 back .. 1 front
                 const scale = Number((0.56 + depthNorm * 0.3).toFixed(3));
                 const rotY = Number((-Math.sin(theta) * 18).toFixed(2));
@@ -1511,8 +1511,8 @@ export function SkyStudioPortfolio({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-8 border-t border-white/10 pt-8 font-mono text-xs sm:grid-cols-4">
-              <div>
+            <div className="grid grid-cols-2 gap-6 border-t border-white/10 pt-8 font-mono text-xs sm:grid-cols-4 sm:gap-8">
+              <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-widest text-white/45">
                   PAGES
                 </div>
@@ -1527,7 +1527,7 @@ export function SkyStudioPortfolio({
                 </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-widest text-white/45">
                   CONNECTIONS
                 </div>
@@ -1546,7 +1546,7 @@ export function SkyStudioPortfolio({
                 </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-widest text-white/45">
                   LOCAL TIME
                 </div>
@@ -1556,7 +1556,7 @@ export function SkyStudioPortfolio({
                 </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <div className="text-[10px] uppercase tracking-widest text-white/45">
                   STATUS
                 </div>
