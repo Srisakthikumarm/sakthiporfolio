@@ -498,17 +498,21 @@ export function startDanceMusic(style: DanceStyle): boolean {
 }
 
 export function setDanceMusicStyle(style: DanceStyle) {
-  if (!dancePlaying || typeof window === "undefined") return;
+  if (typeof window === "undefined") return;
   try {
     const url = getDanceWavUrl(style);
     if (!danceAudio) {
       danceAudio = new Audio(url);
       danceAudio.loop = true;
       danceAudio.volume = 0.78;
-    } else {
+    } else if (danceAudio.src !== url) {
       danceAudio.src = url;
+      danceAudio.loop = true;
+      danceAudio.volume = 0.78;
+    } else {
       danceAudio.currentTime = 0;
     }
+    dancePlaying = true;
     void danceAudio.play();
   } catch {
     // ignore

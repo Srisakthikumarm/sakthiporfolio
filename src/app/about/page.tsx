@@ -261,7 +261,7 @@ export default function AboutPage() {
                       <Clock className="h-3.5 w-3.5 text-[#171717]" />
                       DAY IN MY BENGALURU STUDIO
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:flex-wrap">
                       {STUDIO_HOURS.map((hr, idx) => (
                         <button
                           key={hr.time}
@@ -270,7 +270,7 @@ export default function AboutPage() {
                             playMicroClick(640 + idx * 35);
                             setHourIdx(idx);
                           }}
-                          className={`rounded-full px-3 py-1 font-mono text-[10px] font-bold transition ${
+                          className={`rounded-full px-3 py-1.5 text-center font-mono text-[10px] font-bold transition sm:py-1 ${
                             hourIdx === idx
                               ? "bg-[#171717] text-[#CEE49F]"
                               : "border border-black/10 bg-[#FAF8F4] hover:bg-[#DDE4C3]"

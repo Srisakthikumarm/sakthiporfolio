@@ -123,12 +123,14 @@ export default function ContactPage() {
 
               {/* Interactive Live IST <-> Local Timezone Interview Slot Matcher */}
               <div className="rounded-3xl border border-black/15 bg-white p-4 shadow-sm">
-                <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider text-[#8D8A84]">
+                <div className="flex flex-col items-start gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#8D8A84] sm:flex-row sm:items-center sm:justify-between">
                   <span className="inline-flex items-center gap-1.5">
-                    <CalendarClock className="h-3.5 w-3.5 text-[#171717]" />
-                    PREFERRED INTERVIEW WINDOW
+                    <CalendarClock className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
+                    <span>PREFERRED INTERVIEW WINDOW</span>
                   </span>
-                  <span className="text-emerald-700">{activeSlot.format}</span>
+                  <span className="whitespace-nowrap rounded-full bg-emerald-50 px-2 py-0.5 text-[9.5px] text-emerald-700 sm:bg-transparent sm:p-0 sm:text-[10px]">
+                    {activeSlot.format}
+                  </span>
                 </div>
                 <div className="mt-2.5 grid gap-1.5 sm:grid-cols-3">
                   {IST_SLOTS.map((sl) => {
@@ -158,7 +160,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap justify-center gap-2 pt-1">
+              <div className="grid w-full grid-cols-1 gap-2 pt-1 sm:flex sm:flex-wrap sm:justify-center">
                 <button
                   onClick={() => {
                     playMicroClick();
@@ -166,16 +168,16 @@ export default function ContactPage() {
                     setCopied(true);
                     setTimeout(() => setCopied(false), 2000);
                   }}
-                  className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#171717] px-4 py-2 font-mono text-[11px] font-bold text-[#CEE49F] sm:text-xs"
+                  className="inline-flex w-full max-w-full items-center justify-center gap-1.5 rounded-full bg-[#171717] px-4 py-2.5 font-mono text-[11px] font-bold text-[#CEE49F] sm:w-auto sm:py-2 sm:text-xs"
                 >
                   <Copy className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">{copied ? "Copied Email!" : PROFILE.email}</span>
                 </button>
                 <button
                   onClick={onOpenResume}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-black/20 bg-white px-4 py-2 font-mono text-xs font-bold"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-black/20 bg-white px-4 py-2.5 font-mono text-xs font-bold sm:w-auto sm:py-2"
                 >
-                  <FileText className="h-3.5 w-3.5" />
+                  <FileText className="h-3.5 w-3.5 shrink-0" />
                   <span>Resume PDF</span>
                 </button>
               </div>

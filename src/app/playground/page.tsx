@@ -76,10 +76,13 @@ export default function PlaygroundPage() {
 
   useEffect(() => {
     prewarmDanceAudio(activeMove.track);
+  }, [activeMove.track]);
+
+  useEffect(() => {
     return () => {
       stopDanceMusic();
     };
-  }, [activeMove.track]);
+  }, []);
 
   const togglePlay = () => {
     if (isPlaying) {
