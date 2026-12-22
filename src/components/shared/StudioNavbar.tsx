@@ -423,13 +423,13 @@ export function StudioNavbar({
         </div>
 
         {/* Bottom Interactive Shortcuts */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-4">
-          <div className="flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-col gap-3 border-t border-black/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <button
               onClick={surpriseRoute}
-              className="inline-flex items-center gap-1 rounded-full border border-black/20 bg-[#DDE4C3] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0F0F0F] transition hover:brightness-95"
+              className="inline-flex items-center justify-center gap-1 rounded-full border border-black/20 bg-[#DDE4C3] px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[#0F0F0F] transition hover:brightness-95 sm:py-1.5"
             >
-              <Shuffle className="h-3 w-3" />
+              <Shuffle className="h-3 w-3 shrink-0" />
               <span>Surprise Route</span>
             </button>
             <button
@@ -438,7 +438,7 @@ export function StudioNavbar({
                 setMenuOpen(false);
                 onOpenAssistant();
               }}
-              className="rounded-full bg-[#171717] px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#CEE49F] transition hover:opacity-90"
+              className="rounded-full bg-[#171717] px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[#CEE49F] transition hover:opacity-90 sm:py-1.5"
             >
               Hire / Ask AI
             </button>
@@ -448,7 +448,7 @@ export function StudioNavbar({
                 setMenuOpen(false);
                 onOpenResume();
               }}
-              className="rounded-full border border-black/20 bg-white/80 px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#171717] transition hover:bg-[#CEE49F]"
+              className="col-span-2 rounded-full border border-black/20 bg-white/80 px-3.5 py-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[#171717] transition hover:bg-[#CEE49F] sm:col-span-1 sm:py-1.5"
             >
               Resume PDF
             </button>

@@ -43,7 +43,18 @@ export function PortfolioShell() {
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
 
+    const onScrollTop = (e: Event) => {
+      if (!lenisRef.current) return;
+      e.preventDefault();
+      const ce = e as CustomEvent<{ durationMs?: number }>;
+      lenisRef.current.scrollTo(0, {
+        duration: Math.max(1.0, (ce.detail?.durationMs ?? 1700) / 1000),
+      });
+    };
+    window.addEventListener("sakthi-scroll-top", onScrollTop);
+
     return () => {
+      window.removeEventListener("sakthi-scroll-top", onScrollTop);
       lenisRef.current = null;
       gsap.ticker.remove(tickerFn);
       lenis.off("scroll", onScroll);

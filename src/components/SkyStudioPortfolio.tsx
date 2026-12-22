@@ -36,6 +36,7 @@ import {
 } from "@/data/portfolio";
 import { playMicroClick } from "@/lib/audio";
 import { useHolidayMode } from "@/lib/holiday";
+import { scrollToTopSmooth } from "@/lib/scroll";
 import { AvatarPose, DanceStyle } from "@/lib/three/SakthiAvatarGLB";
 import { HeadPreloader } from "./HeadPreloader";
 import {
@@ -682,7 +683,7 @@ export function SkyStudioPortfolio({
         className="relative z-10 h-[135vh] text-[#171717] lg:h-[210vh]"
       >
         <div className="sticky top-0 flex h-[100dvh] flex-col justify-between overflow-hidden px-4 pt-20 pb-6 sm:px-10 sm:pt-24 sm:pb-10">
-          <div className="relative z-30 mx-auto flex w-full max-w-7xl flex-wrap items-end justify-between gap-3">
+          <div className="relative z-30 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 sm:items-end sm:gap-3">
             <h2 className="text-3xl font-semibold tracking-[-0.035em] sm:text-6xl">
               Selected Work.
             </h2>
@@ -691,7 +692,7 @@ export function SkyStudioPortfolio({
               <Link
                 href="/work"
                 onClick={() => playMicroClick()}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#CEE49F] px-3.5 py-2 font-mono text-[10px] font-bold text-[#0F0F0F] shadow-sm transition hover:brightness-95 sm:px-4 sm:text-[11px]"
+                className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-[#CEE49F] px-3.5 py-2 font-mono text-[10px] font-bold text-[#0F0F0F] shadow-sm transition hover:brightness-95 sm:px-4 sm:text-[11px]"
               >
                 <Grid className="h-3.5 w-3.5" />
                 <span>See all {PROJECTS.length} works ↗</span>
@@ -1122,10 +1123,11 @@ export function SkyStudioPortfolio({
             </div>
 
             {/* Interactive Vibe / Dance Picker driving 3D Sakthi's live animation */}
-            <div className={`flex flex-wrap items-center gap-2 rounded-2xl border p-3 ${skyGlassCard}`}>
-              <span className="px-2 font-mono text-[10px] font-bold uppercase tracking-widest opacity-75">
-                STAGE VIBE:
+            <div className={`flex flex-col gap-2.5 rounded-2xl border p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2 sm:p-3 ${skyGlassCard}`}>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest opacity-75 sm:px-2">
+                STAGE VIBE
               </span>
+              <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
               {(
                 [
                   { id: "hiphop", label: "Hip Hop" },
@@ -1142,7 +1144,7 @@ export function SkyStudioPortfolio({
                     playMicroClick(660);
                     setDanceStyle(v.id);
                   }}
-                  className={`rounded-full px-3 py-1 font-sans text-xs font-medium transition ${
+                  className={`truncate rounded-full px-2.5 py-1.5 text-center font-sans text-[11px] font-medium transition sm:px-3 sm:py-1 sm:text-xs ${
                     danceStyle === v.id
                       ? isWarmDayOrSunset
                         ? "bg-[#18181B] text-[#FAF8F4]"
@@ -1155,6 +1157,7 @@ export function SkyStudioPortfolio({
                   {v.label}
                 </button>
               ))}
+              </div>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -1184,7 +1187,7 @@ export function SkyStudioPortfolio({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
               <button
                 onClick={() => {
                   playMicroClick();
@@ -1192,7 +1195,7 @@ export function SkyStudioPortfolio({
                   setCopiedEmail(true);
                   setTimeout(() => setCopiedEmail(false), 2200);
                 }}
-                className="inline-flex max-w-full items-center gap-2 rounded-full bg-[#171717] px-4 py-2.5 font-mono text-[11px] font-bold text-[#CEE49F] shadow-sm transition hover:scale-[1.02] sm:px-5 sm:text-xs"
+                className="col-span-2 inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-[#171717] px-4 py-2.5 font-mono text-[11px] font-bold text-[#CEE49F] shadow-sm transition hover:scale-[1.02] sm:col-span-1 sm:px-5 sm:text-xs"
               >
                 <Copy className="h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{copiedEmail ? "Email Copied!" : `Copy ${PROFILE.email}`}</span>
@@ -1202,17 +1205,17 @@ export function SkyStudioPortfolio({
                   playMicroClick();
                   onOpenResume();
                 }}
-                className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 font-mono text-xs font-bold transition ${skyPillBtn}`}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 py-2.5 font-mono text-[11px] font-bold transition sm:gap-2 sm:px-5 sm:text-xs ${skyPillBtn}`}
               >
-                <FileText className="h-3.5 w-3.5" />
-                <span>Open Resume PDF</span>
+                <FileText className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">Resume PDF</span>
               </button>
               <Link
                 href="/playground"
                 onClick={() => playMicroClick()}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 font-mono text-xs font-bold transition ${skyPillBtn}`}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 py-2.5 font-mono text-[11px] font-bold transition sm:px-5 sm:text-xs ${skyPillBtn}`}
               >
-                <span>Full Dance Playground ↗</span>
+                <span className="truncate">Dance Stage ↗</span>
               </Link>
             </div>
           </div>
@@ -1394,8 +1397,8 @@ export function SkyStudioPortfolio({
               </svg>
             </div>
 
-            <div className="min-w-0 space-y-6 lg:col-span-5">
-              <div className="flex flex-wrap gap-2">
+            <div className="min-w-0 space-y-5 lg:col-span-5 sm:space-y-6">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 {PROCESS_STEPS.map((st) => (
                   <button
                     key={st.id}
@@ -1403,7 +1406,7 @@ export function SkyStudioPortfolio({
                       playMicroClick();
                       setActiveProcess(st.id);
                     }}
-                    className={`rounded-full px-4 py-2 font-mono text-xs font-bold transition ${
+                    className={`truncate rounded-full px-3 py-2 text-center font-mono text-[11px] font-bold transition sm:px-4 sm:text-xs ${
                       activeProcess === st.id
                         ? "bg-[#171717] text-[#CEE49F]"
                         : "border border-black/15 bg-white text-[#171717] hover:bg-[#DDE4C3]"
@@ -1414,19 +1417,19 @@ export function SkyStudioPortfolio({
                 ))}
               </div>
 
-              <div className="rounded-3xl border border-black/10 bg-[#FAF8F4] p-6">
+              <div className="rounded-3xl border border-black/10 bg-[#FAF8F4] p-5 sm:p-6">
                 <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#8D8A84]">
                   STAGE {currentProcess.step} · {currentProcess.duration}
                 </div>
-                <h3 className="mt-2 text-3xl font-bold">{currentProcess.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-[#171717]/80">
+                <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{currentProcess.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#171717]/80 sm:text-base">
                   {currentProcess.summary}
                 </p>
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                   {currentProcess.deliverables.map((d) => (
                     <span
                       key={d}
-                      className="rounded-xl border border-black/10 bg-[#ECE6DC]/75 px-3 py-1.5 font-mono text-xs font-bold"
+                      className="truncate rounded-xl border border-black/10 bg-[#ECE6DC]/75 px-2.5 py-1.5 font-mono text-[10px] font-bold sm:px-3 sm:text-xs"
                     >
                       ◆ {d}
                     </span>
@@ -1487,26 +1490,26 @@ export function SkyStudioPortfolio({
               <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
                 Hiring a Product / UI/UX Designer?
               </h2>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="rounded-full bg-[#CEE49F] px-6 py-3 font-mono text-xs font-bold text-[#0B0B0B] transition hover:brightness-105"
+                  className="col-span-2 rounded-full bg-[#CEE49F] px-5 py-3 text-center font-mono text-xs font-bold text-[#0B0B0B] transition hover:brightness-105 sm:col-span-1 sm:px-6"
                 >
                   {PROFILE.email}
                 </a>
                 <button
                   onClick={onOpenResume}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-5 py-3 font-mono text-xs font-bold text-white transition hover:bg-white/15"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-3 font-mono text-[11px] font-bold text-white transition hover:bg-white/15 sm:px-5 sm:text-xs"
                 >
-                  <FileText className="h-3.5 w-3.5" />
+                  <FileText className="h-3.5 w-3.5 shrink-0" />
                   <span>Resume PDF</span>
                 </button>
                 <button
                   onClick={onOpenAssistant}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-5 py-3 font-mono text-xs font-bold text-white transition hover:bg-white/15"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 py-3 font-mono text-[11px] font-bold text-white transition hover:bg-white/15 sm:px-5 sm:text-xs"
                 >
-                  <MessageSquare className="h-3.5 w-3.5" />
-                  <span>Schedule Interview</span>
+                  <MessageSquare className="h-3.5 w-3.5 shrink-0" />
+                  <span>Book Call</span>
                 </button>
               </div>
             </div>
@@ -1570,13 +1573,17 @@ export function SkyStudioPortfolio({
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-[11px] text-white/50">
               <span>© 2026 {PROFILE.name}</span>
-              <a
-                href="#hero"
-                className="inline-flex items-center gap-1 text-white/80 hover:text-[#CEE49F]"
+              <button
+                type="button"
+                onClick={() => {
+                  playMicroClick();
+                  scrollToTopSmooth(1800);
+                }}
+                className="inline-flex items-center gap-1 text-white/80 transition hover:text-[#CEE49F]"
               >
                 <span>Back to top</span>
                 <ArrowUp className="h-3.5 w-3.5" />
-              </a>
+              </button>
             </div>
           </div>
         </div>

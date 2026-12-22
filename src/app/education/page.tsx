@@ -266,7 +266,7 @@ export default function EducationPage() {
               <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#8D8A84]">
                 INTERACTIVE SKILL MATRIX
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
                 {[
                   { id: "all", label: "All Skills" },
                   { id: "design-ux", label: "Design & UX" },
@@ -279,7 +279,7 @@ export default function EducationPage() {
                       playMicroClick();
                       setSkillFilter(tab.id);
                     }}
-                    className={`rounded-full px-4 py-1.5 font-mono text-xs font-bold transition ${
+                    className={`rounded-full px-3.5 py-2 text-center font-mono text-[11px] font-bold transition sm:px-4 sm:py-1.5 sm:text-xs ${
                       skillFilter === tab.id
                         ? "bg-[#171717] text-[#CEE49F]"
                         : "border border-black/15 bg-white hover:bg-[#DDE4C3]"

@@ -203,17 +203,17 @@ export default function ServicesPage() {
 
               {/* Live Design Token & WCAG Contrast Sandbox (Unique to Services) */}
               <div className="space-y-3 rounded-2xl border border-white/15 bg-black/55 p-4">
-                <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider text-white/70">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Eye className="h-3.5 w-3.5 text-[#CEE49F]" />
-                    LIVE TOKEN &amp; WCAG SANDBOX
+                <div className="flex items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-white/70">
+                  <span className="inline-flex min-w-0 items-center gap-1.5">
+                    <Eye className="h-3.5 w-3.5 shrink-0 text-[#CEE49F]" />
+                    <span className="truncate">LIVE TOKEN &amp; WCAG SANDBOX</span>
                   </span>
-                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-[#CEE49F]">
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-white/10 px-2.5 py-0.5 text-[#CEE49F]">
                     {activeAccent.ratio}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center">
                   {TOKEN_ACCENTS.map((ac) => (
                     <button
                       key={ac.id}
@@ -222,14 +222,14 @@ export default function ServicesPage() {
                         playMicroClick(660);
                         setTokenAccentId(ac.id);
                       }}
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold transition ${
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[10px] font-bold transition sm:py-1 ${
                         tokenAccentId === ac.id
                           ? "border-white bg-white/15 text-white"
                           : "border-white/10 text-white/60 hover:text-white"
                       }`}
                     >
                       <span
-                        className="h-2.5 w-2.5 rounded-full"
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{ background: ac.bg }}
                       />
                       <span>{ac.label.split(" ")[1]}</span>
@@ -237,7 +237,7 @@ export default function ServicesPage() {
                   ))}
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center">
                   {TOKEN_RADII.map((rad) => (
                     <button
                       key={rad.id}
@@ -246,7 +246,7 @@ export default function ServicesPage() {
                         playMicroClick(620);
                         setTokenRadiusId(rad.id);
                       }}
-                      className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold transition ${
+                      className={`whitespace-nowrap rounded-full border px-2 py-1.5 text-center font-mono text-[10px] font-bold transition sm:px-2.5 sm:py-1 ${
                         tokenRadiusId === rad.id
                           ? "border-[#CEE49F] bg-[#CEE49F]/15 text-[#CEE49F]"
                           : "border-white/10 text-white/55 hover:text-white"

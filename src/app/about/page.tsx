@@ -318,7 +318,7 @@ export default function AboutPage() {
                   Organised <span className="font-serif font-normal italic">Chaos.</span>
                 </h2>
               </div>
-              <div className="flex flex-wrap items-center gap-2 rounded-full border border-black/15 bg-[#FAF8F4] p-1.5">
+              <div className="grid w-full grid-cols-4 items-center gap-1 rounded-2xl border border-black/15 bg-[#FAF8F4] p-1 sm:flex sm:w-auto sm:gap-2 sm:rounded-full sm:p-1.5">
                 {[
                   { id: "mess", label: "Mess", icon: Zap },
                   { id: "tidy", label: "Tidy", icon: LayoutGrid },
@@ -331,13 +331,13 @@ export default function AboutPage() {
                       setDeskMode(id as "mess" | "tidy" | "stack");
                       setDragOffsets({});
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-xs font-bold transition ${
+                    className={`inline-flex items-center justify-center gap-1 rounded-xl px-2 py-2 font-mono text-[11px] font-bold transition sm:gap-1.5 sm:rounded-full sm:px-4 sm:py-1.5 sm:text-xs ${
                       deskMode === id
                         ? "bg-[#171717] text-[#CEE49F]"
                         : "text-[#171717]/75 hover:bg-white"
                     }`}
                   >
-                    <Icon className="h-3.5 w-3.5" />
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
                     <span>{label}</span>
                   </button>
                 ))}
@@ -346,10 +346,10 @@ export default function AboutPage() {
                     playMicroClick(620);
                     setDragOffsets({});
                   }}
-                  className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 font-mono text-[10px] font-bold text-[#8D8A84] hover:text-[#171717]"
+                  className="inline-flex items-center justify-center gap-1 rounded-xl px-2 py-2 font-mono text-[10px] font-bold text-[#8D8A84] hover:text-[#171717] sm:rounded-full sm:px-3 sm:py-1.5"
                   title="Reset dragged positions"
                 >
-                  <RotateCcw className="h-3 w-3" />
+                  <RotateCcw className="h-3 w-3 shrink-0" />
                   <span>Reset</span>
                 </button>
               </div>

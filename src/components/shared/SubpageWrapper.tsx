@@ -3,7 +3,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { Bot } from "lucide-react";
+import { ArrowUp, Bot } from "lucide-react";
 import Link from "next/link";
 import { ReactNode, useEffect, useRef, useState } from "react";
 
@@ -11,6 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 import { PROFILE, ProjectCaseStudy } from "@/data/portfolio";
 import { toggleAmbientSound } from "@/lib/audio";
 import { useHolidayMode } from "@/lib/holiday";
+import { scrollToTopSmooth } from "@/lib/scroll";
 import { CaseStudyModal } from "./CaseStudyModal";
 import { CommandPalette } from "./CommandPalette";
 import { LiveClock } from "./LiveClock";
@@ -81,7 +82,18 @@ export function SubpageWrapper({
         }, mainRef)
       : null;
 
+    const onScrollTop = (e: Event) => {
+      if (!lenisRef.current) return;
+      e.preventDefault();
+      const ce = e as CustomEvent<{ durationMs?: number }>;
+      lenisRef.current.scrollTo(0, {
+        duration: Math.max(1.0, (ce.detail?.durationMs ?? 1500) / 1000),
+      });
+    };
+    window.addEventListener("sakthi-scroll-top", onScrollTop);
+
     return () => {
+      window.removeEventListener("sakthi-scroll-top", onScrollTop);
       lenisRef.current = null;
       ctx?.revert();
       if (lenis) {
@@ -145,16 +157,16 @@ export function SubpageWrapper({
 
       <footer className="relative z-10 px-4 pt-12 pb-10 sm:px-10">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#0C0C0D] px-6 py-12 text-[#FFFAF3] shadow-2xl sm:px-12">
-          <div className="mb-8 flex items-center justify-between gap-3 border-b border-white/10 pb-6">
+          <div className="mb-8 flex flex-col items-start justify-between gap-3 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <SakthiLogo className="h-8 w-8" />
-              <div>
+              <SakthiLogo className="h-8 w-8 shrink-0" />
+              <div className="min-w-0">
                 <div className="text-sm font-bold text-[#FFFAF3]">{PROFILE.name}</div>
                 <div className="font-mono text-[10px] text-[#CEE49F]">{PROFILE.title}</div>
               </div>
             </div>
             {holidayMode && (
-              <span className="rounded-full border border-[#FBBF24]/30 bg-[#991B1B]/25 px-3 py-1 font-mono text-[10px] font-bold text-[#FDE68A]">
+              <span className="whitespace-nowrap rounded-full border border-[#FBBF24]/30 bg-[#991B1B]/25 px-3 py-1 font-mono text-[10px] font-bold text-[#FDE68A]">
                 Season&apos;s Greetings · Xmas
               </span>
             )}
@@ -177,21 +189,32 @@ export function SubpageWrapper({
                 <Link href="/contact" className="hover:text-[#CEE49F]">Contact</Link>
               </div>
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 col-span-2 sm:col-span-1">
               <div className="text-[10px] uppercase tracking-widest text-white/45">LOCAL TIME</div>
               <LiveClock className="mt-2.5 block text-white" prefix="" />
               <div className="mt-1 text-[10px] text-white/45">{PROFILE.gmtLabel} · Bengaluru</div>
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 col-span-2 sm:col-span-1">
               <div className="text-[10px] uppercase tracking-widest text-white/45">CONTACT</div>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="mt-2.5 block break-all text-[11px] text-[#CEE49F] underline sm:text-xs"
+                className="mt-2.5 block truncate text-xs text-[#CEE49F] underline"
               >
                 {PROFILE.email}
               </a>
               <div className="mt-1 text-[10px] text-white/55">{PROFILE.phone}</div>
             </div>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5 font-mono text-[11px] text-white/50">
+            <span>© 2026 {PROFILE.name}</span>
+            <button
+              type="button"
+              onClick={() => scrollToTopSmooth()}
+              className="inline-flex items-center gap-1.5 text-white/80 transition hover:text-[#CEE49F]"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
       </footer>

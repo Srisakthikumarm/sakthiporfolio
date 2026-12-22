@@ -55,12 +55,12 @@ export function CaseStudyModal({
           className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-y-auto overscroll-contain rounded-2xl border border-white/15 bg-[#0E0E10] text-[#FFFAF3] shadow-2xl sm:max-h-[90vh] sm:rounded-3xl"
           >
             {/* Top Sticky Header */}
-            <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-white/10 bg-[#0E0E10]/90 px-4 py-3 backdrop-blur-xl sm:px-6 sm:py-4">
-              <div className="flex items-center gap-3">
-                <span className="rounded-full bg-[#CEE49F] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#0B0B0B]">
+            <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-white/10 bg-[#0E0E10]/95 px-4 py-3 sm:px-6 sm:py-4 md:bg-[#0E0E10]/90 md:backdrop-blur-xl">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-[#CEE49F] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#0B0B0B] sm:text-[11px]">
                   CASE STUDY {project.code}
                 </span>
-                <span className="font-mono text-xs uppercase tracking-wider text-white/60">
+                <span className="truncate font-mono text-[10px] uppercase tracking-wider text-white/60 sm:text-xs">
                   {project.category} · {project.year}
                 </span>
               </div>
@@ -193,24 +193,24 @@ export function CaseStudyModal({
               </div>
 
               {/* External Connections */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-                <div className="flex flex-wrap gap-2">
+              <div className="flex flex-col gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70"
+                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] text-white/70 sm:text-[11px]"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#CEE49F] px-4 py-2 font-mono text-xs font-bold text-[#0B0B0B] transition hover:brightness-105"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#CEE49F] px-4 py-2 font-mono text-xs font-bold text-[#0B0B0B] transition hover:brightness-105"
                     >
                       <span>Live Website</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -221,7 +221,7 @@ export function CaseStudyModal({
                       href={project.behanceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 font-mono text-xs font-bold text-white transition hover:bg-white/15"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 font-mono text-xs font-bold text-white transition hover:bg-white/15"
                     >
                       <span>Behance Study</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -232,7 +232,7 @@ export function CaseStudyModal({
                       href={project.mediumUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 font-mono text-xs font-bold text-white transition hover:bg-white/15"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 font-mono text-xs font-bold text-white transition hover:bg-white/15"
                     >
                       <span>Medium Article</span>
                       <ExternalLink className="h-3.5 w-3.5" />

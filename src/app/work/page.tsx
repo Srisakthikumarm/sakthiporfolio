@@ -77,27 +77,29 @@ export default function WorkPage() {
                 </div>
 
                 {/* Animation switcher menu inside Work stage */}
-                <div className="flex flex-wrap items-center gap-1 rounded-2xl border border-black/15 bg-white/95 px-2.5 py-1.5 sm:gap-1.5 sm:rounded-full sm:px-3 md:bg-white/90 md:backdrop-blur">
+                <div className="flex w-full flex-col gap-2 rounded-2xl border border-black/15 bg-white/95 p-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-1.5 sm:rounded-full sm:px-3 sm:py-1.5 md:bg-white/90 md:backdrop-blur">
                   <span className="inline-flex items-center gap-1 px-1 font-mono text-[9px] font-bold uppercase tracking-widest text-[#8D8A84]">
                     <Sparkles className="h-3 w-3 text-[#171717]" /> SAKTHI POSE:
                   </span>
-                  {WORK_ANIMATIONS.map((anim) => (
-                    <button
-                      key={anim.id}
-                      onClick={() => {
-                        playMicroClick(680);
-                        setWorkPose(anim.id);
-                      }}
-                      className={`rounded-full px-2 py-0.5 font-mono text-[9px] font-bold transition sm:px-2.5 sm:py-1 sm:text-[10px] ${
-                        workPose === anim.id
-                          ? "bg-[#171717] text-[#CEE49F]"
-                          : "text-[#171717]/75 hover:bg-[#DDE4C3]"
-                      }`}
-                      title={anim.note}
-                    >
-                      {anim.label}
-                    </button>
-                  ))}
+                  <div className="grid grid-cols-4 gap-1 sm:flex sm:items-center sm:gap-1">
+                    {WORK_ANIMATIONS.map((anim) => (
+                      <button
+                        key={anim.id}
+                        onClick={() => {
+                          playMicroClick(680);
+                          setWorkPose(anim.id);
+                        }}
+                        className={`truncate rounded-full px-1.5 py-1.5 text-center font-mono text-[9px] font-bold transition sm:px-2.5 sm:py-1 sm:text-[10px] ${
+                          workPose === anim.id
+                            ? "bg-[#171717] text-[#CEE49F]"
+                            : "text-[#171717]/75 hover:bg-[#DDE4C3]"
+                        }`}
+                        title={anim.note}
+                      >
+                        {anim.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -236,11 +238,11 @@ export default function WorkPage() {
 
           {/* Category Filters + Full Archive Grid Underneath */}
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
               <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#8D8A84]">
                 FILTER BY DISCIPLINE ({visible.length} CASE STUDIES)
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
@@ -249,7 +251,7 @@ export default function WorkPage() {
                       setCategory(cat);
                       setActiveIndex(0);
                     }}
-                    className={`rounded-full px-4 py-1.5 font-mono text-xs font-bold transition ${
+                    className={`truncate rounded-full px-3 py-2 text-center font-mono text-[10px] font-bold transition sm:px-4 sm:py-1.5 sm:text-xs ${
                       category === cat
                         ? "bg-[#171717] text-[#CEE49F]"
                         : "border border-black/15 bg-white/80 hover:bg-[#DDE4C3]"

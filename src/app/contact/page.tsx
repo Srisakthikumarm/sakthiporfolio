@@ -99,9 +99,9 @@ export default function ContactPage() {
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left: Live Radar Availability + Big Greeting Sakthi */}
             <div className="space-y-4 lg:col-span-5">
-              <div className="flex items-center justify-between rounded-full border border-black/15 bg-white/85 px-4 py-2 font-mono text-[10px] font-bold">
-                <span className="inline-flex items-center gap-2 text-emerald-700">
-                  <Radio className="h-3.5 w-3.5 animate-pulse" />
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-black/15 bg-white/90 px-3.5 py-2 font-mono text-[9px] font-bold sm:rounded-full sm:px-4 sm:text-[10px]">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-emerald-700">
+                  <Radio className="h-3.5 w-3.5 shrink-0 animate-pulse" />
                   <span>AVAILABLE · PRODUCT TEAMS</span>
                 </span>
                 <LiveClock />
@@ -197,7 +197,7 @@ export default function ContactPage() {
                   <Sparkles className="h-3 w-3 text-[#171717]" />
                   <span>QUICK TOPIC STAMP (AUTO-DRAFT MESSAGE):</span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                   {INTENT_STAMPS.map((st) => (
                     <button
                       key={st.id}
@@ -208,7 +208,7 @@ export default function ContactPage() {
                         const slotNote = `\n\nPreferred call slot: ${activeSlot.label} (${activeSlot.format}).`;
                         setMessage(`${st.prompt}${slotNote}`);
                       }}
-                      className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] font-bold transition ${
+                      className={`truncate rounded-full px-3 py-2 text-center font-mono text-[10px] font-bold transition sm:px-3.5 sm:py-1.5 sm:text-[11px] ${
                         selectedIntent === st.id
                           ? "bg-[#171717] text-[#CEE49F]"
                           : "border border-black/15 bg-white hover:bg-[#DDE4C3]"
