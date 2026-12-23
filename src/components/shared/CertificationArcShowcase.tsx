@@ -373,8 +373,8 @@ export function CertificationArcShowcase({
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 rounded-full border border-black/15 bg-[#FAF8F4] px-3 py-1.5 font-mono text-[10px] font-bold text-[#171717] transition hover:bg-[#CEE49F]"
               >
-                <span>{activeCert.credentialUrl?.includes("linkedin.com") ? "LinkedIn" : "Verify ↗"}</span>
-                <ExternalLink className="h-3 w-3" />
+                <span>{activeCert.credentialUrl?.includes("linkedin.com") ? "LinkedIn" : "Verify"}</span>
+                <ExternalLink className="h-3 w-3 shrink-0" />
               </a>
             </div>
           </div>

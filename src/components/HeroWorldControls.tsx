@@ -97,9 +97,9 @@ const SEASON_OPTIONS: { id: SeasonId; label: string }[] = [
 ];
 
 const WEATHER_OPTIONS: { id: WeatherId; label: string }[] = [
-  { id: "clear", label: "Sunny / Clear" },
+  { id: "clear", label: "Clear Sky" },
   { id: "cloudy", label: "Clouds" },
-  { id: "mist", label: "Morning Mist" },
+  { id: "mist", label: "Mist" },
   { id: "rain", label: "Rain" },
   { id: "thunder", label: "Storm" },
   { id: "snow", label: "Snowfall" },
@@ -296,27 +296,29 @@ export function HeroWorldControls({
                       playMicroClick();
                       onChange({ ...config, timeMode: id });
                     }}
-                    className={`flex items-center justify-center gap-1.5 rounded-full px-2.5 py-2 font-sans text-xs font-medium transition ${
+                    className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2 font-sans text-[10.5px] font-medium transition sm:gap-1.5 sm:px-2.5 sm:text-xs ${
                       config.timeMode === id
                         ? "bg-[#18181B] text-[#FAF8F4]"
                         : "border border-black/10 bg-[#FAF8F4] text-[#18181B] hover:bg-[#DDE4C3]/50"
                     }`}
                   >
-                    <Icon className="h-3 w-3" />
+                    <Icon className="h-3 w-3 shrink-0" />
                     <span>{label}</span>
                   </button>
                 ))}
               </div>
 
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {TIME_PRESETS.map((p) => (
+              <div className="mt-2.5 grid grid-cols-6 gap-1.5 sm:grid-cols-5">
+                {TIME_PRESETS.map((p, idx) => (
                   <button
                     key={p.label}
                     onClick={() => {
                       playMicroClick(620);
                       onChange({ ...config, timeMode: "manual", manualHour: p.hour });
                     }}
-                    className={`rounded-full px-2.5 py-1 font-sans text-[11px] font-medium transition ${
+                    className={`whitespace-nowrap rounded-full px-2 py-1.5 text-center font-sans text-[10.5px] font-medium transition sm:text-[11px] ${
+                      idx < 3 ? "col-span-2 sm:col-span-1" : "col-span-3 sm:col-span-1"
+                    } ${
                       config.timeMode === "manual" && Math.abs(config.manualHour - p.hour) < 0.7
                         ? "bg-[#DDE4C3] font-semibold text-[#18181B]"
                         : "border border-black/10 bg-[#FAF8F4] text-[#18181B]/80 hover:bg-black/5"
@@ -360,7 +362,7 @@ export function HeroWorldControls({
                   Use my GPS
                 </button>
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="grid grid-cols-2 gap-1.5">
                 {WORLD_LOCATIONS.map((loc) => {
                   const active = config.locationId === loc.id;
                   const locTime = formatHourLabel(getZonedDecimalHour(loc.timeZone));
@@ -383,7 +385,7 @@ export function HeroWorldControls({
                               : config.season,
                         });
                       }}
-                      className={`rounded-full px-2.5 py-1 font-sans text-[11px] font-medium transition ${
+                      className={`truncate rounded-full px-2.5 py-1.5 text-center font-sans text-[10.5px] font-medium transition sm:text-[11px] ${
                         active
                           ? "bg-[#18181B] text-[#FAF8F4]"
                           : "border border-black/10 bg-[#FAF8F4] text-[#18181B]/85 hover:bg-[#DDE4C3]/60"
@@ -419,7 +421,7 @@ export function HeroWorldControls({
                               : config.weather,
                         });
                       }}
-                      className={`rounded-full px-2.5 py-1.5 font-sans text-[11px] font-medium transition ${
+                      className={`rounded-full px-2.5 py-1.5 text-center font-sans text-[11px] font-medium transition last:col-span-2 ${
                         config.season === s.id
                           ? "bg-[#18181B] text-[#FAF8F4]"
                           : "border border-black/10 bg-[#FAF8F4] text-[#18181B] hover:bg-[#DDE4C3]/60"
@@ -443,7 +445,7 @@ export function HeroWorldControls({
                         playMicroClick();
                         onChange({ ...config, weather: w.id });
                       }}
-                      className={`rounded-full px-2.5 py-1.5 font-sans text-[11px] font-medium transition ${
+                      className={`whitespace-nowrap rounded-full px-2 py-1.5 text-center font-sans text-[10.5px] font-medium transition sm:px-2.5 sm:text-[11px] ${
                         config.weather === w.id
                           ? "bg-[#DDE4C3] font-semibold text-[#18181B]"
                           : "border border-black/10 bg-[#FAF8F4] text-[#18181B] hover:bg-[#DDE4C3]/60"
@@ -462,54 +464,58 @@ export function HeroWorldControls({
                 <div className="mb-1.5 flex items-center gap-1.5 font-sans text-xs font-medium text-[#18181B]">
                   <Mountain className="h-3.5 w-3.5" /> Landscape terrain
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {BIOME_OPTIONS.map((b) => (
+                <div className="grid grid-cols-6 gap-1.5">
+                  {BIOME_OPTIONS.map((b, idx) => (
                     <button
                       key={b.id}
                       onClick={() => {
                         playMicroClick();
                         onChange({ ...config, biome: b.id });
                       }}
-                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-sans text-[11px] font-medium transition ${
+                      className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full px-1.5 py-1.5 font-sans text-[10.5px] font-medium transition sm:px-2.5 sm:text-[11px] ${
+                        idx < 3 ? "col-span-2" : "col-span-3"
+                      } ${
                         config.biome === b.id
                           ? "bg-[#18181B] text-[#FAF8F4]"
                           : "border border-black/10 bg-[#FAF8F4] text-[#18181B] hover:bg-[#DDE4C3]/60"
                       }`}
                     >
-                      {b.id === "sea" && <Waves className="h-3 w-3" />}
+                      {b.id === "sea" && <Waves className="h-3 w-3 shrink-0" />}
                       <span>{b.label}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-black/8 pt-2.5">
-                <span className="font-sans text-[11px] font-medium text-[#6B6964]">
-                  Presets:
-                </span>
-                {[
-                  { label: "Winter Morning", season: "winter" as SeasonId, weather: "mist" as WeatherId, hour: 8.1, biome: "mountains" as BiomeId },
-                  { label: "Winter Sunny", season: "winter" as SeasonId, weather: "clear" as WeatherId, hour: 12.8, biome: "vista" as BiomeId },
-                  { label: "Monsoon Storm", season: "monsoon" as SeasonId, weather: "thunder" as WeatherId, hour: 16.5, biome: "sea" as BiomeId },
-                ].map((preset) => (
-                  <button
-                    key={preset.label}
-                    onClick={() => {
-                      playMicroClick(680);
-                      onChange({
-                        ...config,
-                        timeMode: "manual",
-                        manualHour: preset.hour,
-                        season: preset.season,
-                        weather: preset.weather,
-                        biome: preset.biome,
-                      });
-                    }}
-                    className="rounded-full border border-black/10 bg-[#FAF8F4] px-2.5 py-1 font-sans text-[11px] font-medium text-[#18181B] transition hover:bg-[#18181B] hover:text-[#FAF8F4]"
-                  >
-                    {preset.label}
-                  </button>
-                ))}
+              <div className="space-y-1.5 border-t border-black/8 pt-2.5">
+                <div className="font-sans text-[11px] font-medium text-[#6B6964]">
+                  Quick presets
+                </div>
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                  {[
+                    { label: "Winter Morning", season: "winter" as SeasonId, weather: "mist" as WeatherId, hour: 8.1, biome: "mountains" as BiomeId },
+                    { label: "Winter Sunny", season: "winter" as SeasonId, weather: "clear" as WeatherId, hour: 12.8, biome: "vista" as BiomeId },
+                    { label: "Monsoon Storm", season: "monsoon" as SeasonId, weather: "thunder" as WeatherId, hour: 16.5, biome: "sea" as BiomeId },
+                  ].map((preset) => (
+                    <button
+                      key={preset.label}
+                      onClick={() => {
+                        playMicroClick(680);
+                        onChange({
+                          ...config,
+                          timeMode: "manual",
+                          manualHour: preset.hour,
+                          season: preset.season,
+                          weather: preset.weather,
+                          biome: preset.biome,
+                        });
+                      }}
+                      className="whitespace-nowrap rounded-full border border-black/10 bg-[#FAF8F4] px-2 py-1.5 text-center font-sans text-[10.5px] font-medium text-[#18181B] transition last:col-span-2 hover:bg-[#18181B] hover:text-[#FAF8F4] sm:text-[11px] sm:last:col-span-1"
+                    >
+                      {preset.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -520,13 +526,13 @@ export function HeroWorldControls({
                   playMicroClick();
                   onChange({ ...config, cornerGaze: !config.cornerGaze });
                 }}
-                className={`flex items-center justify-center gap-1.5 rounded-full px-3 py-2 font-sans text-xs font-medium transition ${
+                className={`flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 font-sans text-[11px] font-medium transition sm:px-3 sm:text-xs ${
                   config.cornerGaze
                     ? "bg-[#18181B] text-[#FAF8F4]"
                     : "border border-black/12 bg-white text-[#18181B] hover:bg-[#DDE4C3]/60"
                 }`}
               >
-                <Compass className="h-3.5 w-3.5" />
+                <Compass className="h-3.5 w-3.5 shrink-0" />
                 <span>{config.cornerGaze ? "Center Sakthi" : "Corner Gaze Sky"}</span>
               </button>
 
@@ -537,9 +543,9 @@ export function HeroWorldControls({
                   onChange({ ...config, hideHeroText: nextHide });
                   if (nextHide) setOpen(false);
                 }}
-                className="flex items-center justify-center gap-1.5 rounded-full border border-black/12 bg-white px-3 py-2 font-sans text-xs font-medium text-[#18181B] transition hover:bg-[#18181B] hover:text-[#FAF8F4]"
+                className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-black/12 bg-white px-2.5 py-2 font-sans text-[11px] font-medium text-[#18181B] transition hover:bg-[#18181B] hover:text-[#FAF8F4] sm:px-3 sm:text-xs"
               >
-                {config.hideHeroText ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                {config.hideHeroText ? <Eye className="h-3.5 w-3.5 shrink-0" /> : <EyeOff className="h-3.5 w-3.5 shrink-0" />}
                 <span>{config.hideHeroText ? "Show Hero Text" : "Hide Hero UI"}</span>
               </button>
             </div>
