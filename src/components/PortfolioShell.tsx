@@ -51,10 +51,23 @@ export function PortfolioShell() {
         duration: Math.max(1.0, (ce.detail?.durationMs ?? 1700) / 1000),
       });
     };
+    const onResetScroll = () => {
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
+        lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+        ScrollTrigger.refresh();
+      }
+    };
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+      lenis.scrollTo(0, { immediate: true, force: true });
+    }
     window.addEventListener("sakthi-scroll-top", onScrollTop);
+    window.addEventListener("sakthi-reset-scroll", onResetScroll);
 
     return () => {
       window.removeEventListener("sakthi-scroll-top", onScrollTop);
+      window.removeEventListener("sakthi-reset-scroll", onResetScroll);
       lenisRef.current = null;
       gsap.ticker.remove(tickerFn);
       lenis.off("scroll", onScroll);

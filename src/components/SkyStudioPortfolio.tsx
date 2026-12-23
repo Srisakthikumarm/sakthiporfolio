@@ -155,13 +155,23 @@ export function SkyStudioPortfolio({
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-    if (!window.location.hash) {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-    }
+    const resetHomeScroll = () => {
+      if (!window.location.hash) {
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        window.dispatchEvent(new Event("sakthi-reset-scroll"));
+      }
+    };
+    resetHomeScroll();
+    const rafId = requestAnimationFrame(resetHomeScroll);
+    window.addEventListener("pageshow", resetHomeScroll);
     const syncW = () => setViewportW(window.innerWidth);
     syncW();
     window.addEventListener("resize", syncW, { passive: true });
-    return () => window.removeEventListener("resize", syncW);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("pageshow", resetHomeScroll);
+      window.removeEventListener("resize", syncW);
+    };
   }, []);
 
   // Sticky Hero choreography (copy fade, sliding name, diagonal white page peel) + Experience Oops!
@@ -297,7 +307,16 @@ export function SkyStudioPortfolio({
     <div className="relative min-h-screen w-full overflow-x-clip selection:bg-[#DDE4C3] selection:text-[#0F0F0F]">
       {/* Rotating 3D Head Studio Preloader */}
       {!preloadDone && (
-        <HeadPreloader avatarReady={avatarReady} onDone={() => setPreloadDone(true)} />
+        <HeadPreloader
+          avatarReady={avatarReady}
+          onDone={() => {
+            if (typeof window !== "undefined" && !window.location.hash) {
+              window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+              window.dispatchEvent(new Event("sakthi-reset-scroll"));
+            }
+            setPreloadDone(true);
+          }}
+        />
       )}
 
       {/* Fixed 3-Surface Liquid GLSL + 3D Scroll Stage */}

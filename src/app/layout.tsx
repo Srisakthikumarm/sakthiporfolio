@@ -44,6 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${spaceGrotesk.variable} ${spaceMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if('scrollRestoration'in history)history.scrollRestoration='manual';if(location.pathname==='/'&&!location.hash)window.scrollTo(0,0);}catch(e){}",
+          }}
+        />
         <link
           rel="preload"
           href="/models/sakthi_head.glb"
